@@ -1,248 +1,231 @@
+import base64
 import json
 import os
 import random
+import urllib.error
+import urllib.parse
+import urllib.request
 import streamlit as st
 
 ARCHIVO_BD = "biblioteca.json"
 CARPETA_IMAGENES = "imagenes"
 PASSWORD_ADMIN = "47392954-Mm"
 
-URL_IMAGEN_CR7 = "https://github.com/IsraelRM20/gimnasio-app/blob/main/Zancada%20intensa%20con%20mancuernas.png?raw=true"
+GITHUB_TOKEN = st.secrets.get("GITHUB_TOKEN", "")
+GITHUB_REPO = st.secrets.get("GITHUB_REPO", "IsraelRM20/gimnasio-app")
+GITHUB_BRANCH = st.secrets.get("GITHUB_BRANCH", "main")
+
+
+def github_api(ruta, metodo="GET", payload=None):
+    if not GITHUB_TOKEN:
+        return None
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{urllib.parse.quote(ruta)}"
+    if metodo == "GET":
+        url += f"?ref={GITHUB_BRANCH}"
+    headers = {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "GymFit-App",
+    }
+    data = json.dumps(payload).encode("utf-8") if payload else None
+    req = urllib.request.Request(url, data=data, headers=headers, method=metodo)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        st.error(f"Error de GitHub ({e.code}): {e.read().decode('utf-8', errors='ignore')}")
+        return None
+
+
+def subir_archivo_github(ruta_repo, contenido_bytes, mensaje):
+    actual = github_api(ruta_repo, "GET")
+    payload = {
+        "message": mensaje,
+        "content": base64.b64encode(contenido_bytes).decode("utf-8"),
+        "branch": GITHUB_BRANCH,
+    }
+    if actual and "sha" in actual:
+        payload["sha"] = actual["sha"]
+    return github_api(ruta_repo, "PUT", payload) is not None
+
+
+def borrar_archivo_github(ruta_repo, mensaje):
+    actual = github_api(ruta_repo, "GET")
+    if not actual or "sha" not in actual:
+        return True
+    payload = {
+        "message": mensaje,
+        "sha": actual["sha"],
+        "branch": GITHUB_BRANCH,
+    }
+    return github_api(ruta_repo, "DELETE", payload) is not None
 
 
 def cargar_bd():
+    if GITHUB_TOKEN:
+        datos_gh = github_api(ARCHIVO_BD, "GET")
+        if datos_gh and "content" in datos_gh:
+            contenido = base64.b64decode(datos_gh["content"]).decode("utf-8")
+            return json.loads(contenido)
     if not os.path.exists(ARCHIVO_BD):
         return {}
     with open(ARCHIVO_BD, "r", encoding="utf-8") as f:
-        try:
-            data = json.load(f)
-            return data if isinstance(data, dict) else {}
-        except json.JSONDecodeError:
-            return {}
+        return json.load(f)
 
 
-def guardar_bd(bd):
+def guardar_bd(bd, mensaje="Actualizar biblioteca.json desde la web"):
+    contenido_str = json.dumps(bd, indent=4, ensure_ascii=False)
     with open(ARCHIVO_BD, "w", encoding="utf-8") as f:
-        json.dump(bd, f, ensure_ascii=False, indent=4)
+        f.write(contenido_str)
+    if GITHUB_TOKEN:
+        return subir_archivo_github(ARCHIVO_BD, contenido_str.encode("utf-8"), mensaje)
+    return True
 
 
-def normalizar_ejercicio(nombre):
-    palabras = sorted(nombre.lower().strip().split())
-    return " ".join(palabras)
+def obtener_url_imagen(ruta_img):
+    if not ruta_img:
+        return None
+    if ruta_img.startswith("http"):
+        return ruta_img
+    if os.path.exists(ruta_img):
+        return ruta_img
+    return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{urllib.parse.quote(ruta_img)}"
 
 
-def obtener_nombre(item):
-    return item.get("nombre", "") if isinstance(item, dict) else str(item)
-
-
-def obtener_imagen(item):
-    return item.get("imagen", "") if isinstance(item, dict) else ""
-
-
-def guardar_imagen_subida(archivo_imagen):
-    ruta_archivo = os.path.join(CARPETA_IMAGENES, archivo_imagen.name)
-    with open(ruta_archivo, "wb") as f:
-        f.write(archivo_imagen.getbuffer())
-    return ruta_archivo
-
-
-os.makedirs(CARPETA_IMAGENES, exist_ok=True)
-
-st.set_page_config(page_title="GymFit - Disciplina > Motivación", layout="wide")
-
-with st.sidebar:
-    st.image(URL_IMAGEN_CR7, use_container_width=True)
-    st.markdown("<h3 style='text-align: center; color: #ffffff;'>Disciplina > Motivación</h3>", unsafe_allow_html=True)
-    st.markdown("---")
-    st.markdown("<p style='text-align: center; color: #aaa; font-size: 0.9rem;'>Tu biblioteca privada de entrenamiento.</p>", unsafe_allow_html=True)
-
+st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
 st.title("Mi Biblioteca de Gimnasio")
 
-tab1, tab2, tab3 = st.tabs(["📋 Ver biblioteca", "🎯 Generar rutina", "➕ Administrar ejercicios"])
 bd = cargar_bd()
 
-with tab1:
-    st.markdown("### Biblioteca de Ejercicios")
+tab_ver, tab_rutina, tab_admin = st.tabs([
+    "📋 Ver biblioteca",
+    "🎯 Generar rutina",
+    "➕ Administrar ejercicios",
+])
+
+with tab_ver:
+    st.subheader("Biblioteca de Ejercicios")
     if not bd:
-        st.info("La biblioteca está vacía. Añade ejercicios desde la administración.")
+        st.info("No hay ejercicios registrados todavía.")
     else:
-        for m, ejs in bd.items():
-            with st.expander(f"{m.upper()} — ({len(ejs)} ejercicios)"):
-                for e in ejs:
-                    nombre = obtener_nombre(e)
-                    img_path = obtener_imagen(e)
-                    st.markdown(f"**{nombre}**")
-                    if img_path:
-                        if img_path.startswith("http") or os.path.exists(img_path):
-                            st.image(img_path, width=350)
-                        else:
-                            st.write("(Imagen no encontrada)")
-                    st.divider()
+        for musculo, ejercicios in bd.items():
+            with st.expander(f"{musculo.upper()} — ({len(ejercicios)} ejercicios)"):
+                cols = st.columns(3)
+                for i, ej in enumerate(ejercicios):
+                    with cols[i % 3]:
+                        st.markdown(f"**{ej['nombre']}**")
+                        url = obtener_url_imagen(ej.get("imagen", ""))
+                        if url:
+                            st.image(url, use_container_width=True)
 
-with tab2:
-    st.markdown("### Generador de Rutinas")
+with tab_rutina:
+    st.subheader("Generador de Rutina")
     if not bd:
-        st.info("Añade ejercicios primero.")
+        st.warning("Añade ejercicios primero para generar una rutina.")
     else:
-        sel = st.multiselect("¿Qué grupos musculares entrenas hoy?", list(bd.keys()))
-        if sel:
-            max_ej = max(len(bd[m]) for m in sel if len(bd[m]) > 0)
-            num = st.slider("Ejercicios por grupo muscular", 1, min(10, max(1, max_ej)), min(3, max(1, max_ej)))
-        else:
-            num = 3
+        seleccion = {}
+        for musculo, ejercicios in bd.items():
+            if ejercicios:
+                seleccion[musculo] = st.slider(
+                    f"Ejercicios de {musculo}", 0, len(ejercicios), min(2, len(ejercicios))
+                )
+        if st.button("Generar rutina aleatoria"):
+            for musculo, cantidad in seleccion.items():
+                if cantidad > 0:
+                    st.markdown(f"### {musculo}")
+                    elegidos = random.sample(bd[musculo], cantidad)
+                    cols = st.columns(min(3, cantidad))
+                    for i, ej in enumerate(elegidos):
+                        with cols[i % 3]:
+                            st.markdown(f"**{ej['nombre']}**")
+                            url = obtener_url_imagen(ej.get("imagen", ""))
+                            if url:
+                                st.image(url, use_container_width=True)
 
-        if st.button("Generar Rutina Óptima"):
-            if sel:
-                for m in sel:
-                    if not bd[m]:
-                        continue
-                    st.markdown(f"#### ⚡ {m.upper()}")
-                    ej_list = random.sample(bd[m], min(num, len(bd[m])))
-                    for i, e in enumerate(ej_list, 1):
-                        nombre = obtener_nombre(e)
-                        img_path = obtener_imagen(e)
-                        st.write(f"**{i}. {nombre}**")
-                        if img_path:
-                            if img_path.startswith("http") or os.path.exists(img_path):
-                                st.image(img_path, width=300)
+with tab_admin:
+    st.subheader("Panel de Administración")
+    pwd = st.text_input("Contraseña de administrador", type="password")
+    if pwd == PASSWORD_ADMIN:
+        accion = st.radio("¿Qué quieres hacer?", ["Añadir ejercicio", "Editar ejercicio", "Borrar ejercicio"], horizontal=True)
+
+        if accion == "Añadir ejercicio":
+            musculos_existentes = list(bd.keys())
+            opcion_musculo = st.selectbox("Grupo muscular", musculos_existentes + ["+ Crear nuevo grupo"])
+            if opcion_musculo == "+ Crear nuevo grupo":
+                musculo = st.text_input("Nombre del nuevo grupo muscular (ej: Espalda)").strip()
             else:
-                st.warning("Selecciona al menos un músculo.")
+                musculo = opcion_musculo
+            nombre = st.text_input("Nombre del ejercicio").strip()
+            imagen_subida = st.file_uploader("Imagen del ejercicio", type=["png", "jpg", "jpeg", "webp"])
 
-with tab3:
-    st.markdown("### Zona de Administración")
-    password = st.text_input("Introduce la contraseña de administrador:", type="password")
+            if st.button("Guardar ejercicio"):
+                if not musculo or not nombre:
+                    st.error("Rellena el grupo muscular y el nombre del ejercicio.")
+                else:
+                    ruta_img = ""
+                    if imagen_subida is not None:
+                        os.makedirs(CARPETA_IMAGENES, exist_ok=True)
+                        ruta_img = f"{CARPETA_IMAGENES}/{imagen_subida.name}"
+                        bytes_img = imagen_subida.getvalue()
+                        with open(ruta_img, "wb") as f:
+                            f.write(bytes_img)
+                        if GITHUB_TOKEN:
+                            subir_archivo_github(ruta_img, bytes_img, f"Subir imagen {imagen_subida.name}")
+                    bd.setdefault(musculo, []).append({"nombre": nombre, "imagen": ruta_img})
+                    if guardar_bd(bd, f"Añadir ejercicio: {nombre}"):
+                        st.success(f"Ejercicio '{nombre}' guardado permanentemente en GitHub.")
+                        st.rerun()
 
-    if password == PASSWORD_ADMIN:
-        st.success("Acceso autorizado.")
-
-        # --- 1. AÑADIR EJERCICIOS ---
-        st.markdown("#### ➕ Añadir nuevos ejercicios")
-        musculo = st.text_input("Grupo Muscular (ej: Pecho, Espalda):").strip().capitalize()
-        ejercicios_texto = st.text_area("Ejercicios (uno por línea):")
-        archivo_imagen = st.file_uploader(
-            "Sube la imagen del ejercicio (opcional):",
-            type=["jpg", "png", "jpeg"],
-            key="uploader_nuevo"
-        )
-
-        if st.button("Guardar en la Base de Datos"):
-            if musculo and ejercicios_texto:
-                if musculo not in bd:
-                    bd[musculo] = []
-
-                ruta_imagen_guardada = ""
-                if archivo_imagen is not None:
-                    ruta_imagen_guardada = guardar_imagen_subida(archivo_imagen)
-
-                nuevos = [e.strip() for e in ejercicios_texto.split("\n") if e.strip()]
-                agregados = 0
-                omitidos = 0
-
-                existentes_normalizados = [normalizar_ejercicio(obtener_nombre(e)) for e in bd[musculo]]
-
-                for ej in nuevos:
-                    ej_norm = normalizar_ejercicio(ej)
-                    if ej_norm not in existentes_normalizados:
-                        bd[musculo].append({"nombre": ej, "imagen": ruta_imagen_guardada})
-                        existentes_normalizados.append(ej_norm)
-                        agregados += 1
-                    else:
-                        omitidos += 1
-
-                guardar_bd(bd)
-                st.success(f"¡Éxito! {agregados} ejercicios añadidos, {omitidos} omitidos por duplicados.")
-                st.rerun()
+        elif accion == "Editar ejercicio":
+            if not bd:
+                st.info("No hay ejercicios para editar.")
             else:
-                st.warning("Por favor, rellena el grupo muscular y los ejercicios.")
+                musculo_ed = st.selectbox("Grupo muscular a editar", list(bd.keys()))
+                nombres_ed = [e["nombre"] for e in bd[musculo_ed]]
+                idx_ed = st.selectbox("Selecciona el ejercicio", range(len(nombres_ed)), format_func=lambda i: nombres_ed[i])
+                ej_actual = bd[musculo_ed][idx_ed]
 
-        st.divider()
+                nuevo_nombre = st.text_input("Nuevo nombre", value=ej_actual["nombre"]).strip()
+                nuevo_musculo = st.text_input("Grupo muscular", value=musculo_ed).strip()
+                nueva_img = st.file_uploader("Cambiar imagen (opcional)", type=["png", "jpg", "jpeg", "webp"])
 
-        # --- 2. EDITAR EJERCICIO EXISTENTE ---
-        st.markdown("#### ✏️ Editar ejercicio existente")
-        musculos_disponibles = [m for m, ejs in bd.items() if ejs]
-        if not musculos_disponibles:
-            st.info("No hay ejercicios disponibles para editar.")
-        else:
-            musc_edit = st.selectbox("Selecciona el grupo muscular", musculos_disponibles, key="edit_musc")
-            lista_ej_edit = bd[musc_edit]
-            indices_edit = list(range(len(lista_ej_edit)))
-            idx_edit = st.selectbox(
-                "Selecciona el ejercicio a editar",
-                indices_edit,
-                format_func=lambda i: obtener_nombre(lista_ej_edit[i]),
-                key="edit_ej"
-            )
+                if st.button("Guardar cambios"):
+                    ruta_img = ej_actual.get("imagen", "")
+                    if nueva_img is not None:
+                        os.makedirs(CARPETA_IMAGENES, exist_ok=True)
+                        ruta_img = f"{CARPETA_IMAGENES}/{nueva_img.name}"
+                        bytes_img = nueva_img.getvalue()
+                        with open(ruta_img, "wb") as f:
+                            f.write(bytes_img)
+                        if GITHUB_TOKEN:
+                            subir_archivo_github(ruta_img, bytes_img, f"Actualizar imagen {nueva_img.name}")
+                    bd[musculo_ed].pop(idx_ed)
+                    if not bd[musculo_ed]:
+                        del bd[musculo_ed]
+                    bd.setdefault(nuevo_musculo, []).append({"nombre": nuevo_nombre, "imagen": ruta_img})
+                    if guardar_bd(bd, f"Editar ejercicio: {nuevo_nombre}"):
+                        st.success("Cambios guardados permanentemente en GitHub.")
+                        st.rerun()
 
-            item_actual = lista_ej_edit[idx_edit]
-            nombre_actual = obtener_nombre(item_actual)
-            imagen_actual = obtener_imagen(item_actual)
-
-            nuevo_nombre = st.text_input("Nuevo nombre del ejercicio", value=nombre_actual, key="edit_nombre").strip()
-            nuevo_musculo = st.text_input("Grupo muscular", value=musc_edit, key="edit_nuevo_musc").strip().capitalize()
-            nueva_imagen_file = st.file_uploader(
-                "Cambiar imagen (opcional; si no subes nada, se mantiene la actual)",
-                type=["jpg", "png", "jpeg"],
-                key="uploader_editar"
-            )
-
-            if imagen_actual:
-                st.caption(f"Imagen actual: `{imagen_actual}`")
-
-            if st.button("Guardar cambios del ejercicio"):
-                if nuevo_nombre and nuevo_musculo:
-                    ruta_final = imagen_actual
-                    if nueva_imagen_file is not None:
-                        ruta_final = guardar_imagen_subida(nueva_imagen_file)
-
-                    item_actualizado = {"nombre": nuevo_nombre, "imagen": ruta_final}
-
-                    # Quitar de su posición anterior
-                    bd[musc_edit].pop(idx_edit)
-                    if not bd[musc_edit]:
-                        del bd[musc_edit]
-
-                    # Añadir al grupo muscular destino
-                    if nuevo_musculo not in bd:
-                        bd[nuevo_musculo] = []
-                    bd[nuevo_musculo].append(item_actualizado)
-
-                    guardar_bd(bd)
-                    st.success("Ejercicio actualizado correctamente.")
-                    st.rerun()
-                else:
-                    st.warning("El nombre y el grupo muscular no pueden estar vacíos.")
-
-        st.divider()
-
-        # --- 3. BORRAR EJERCICIO ---
-        st.markdown("#### 🗑️ Borrar ejercicio")
-        musculos_borrar = [m for m, ejs in bd.items() if ejs]
-        if not musculos_borrar:
-            st.info("No hay ejercicios disponibles para borrar.")
-        else:
-            musc_del = st.selectbox("Selecciona el grupo muscular", musculos_borrar, key="del_musc")
-            lista_ej_del = bd[musc_del]
-            indices_del = list(range(len(lista_ej_del)))
-            idx_del = st.selectbox(
-                "Selecciona el ejercicio a eliminar",
-                indices_del,
-                format_func=lambda i: obtener_nombre(lista_ej_del[i]),
-                key="del_ej"
-            )
-            confirmar_borrado = st.checkbox("Confirmo que quiero eliminar este ejercicio", key="confirm_del")
-
-            if st.button("Eliminar ejercicio"):
-                if confirmar_borrado:
-                    eliminado = bd[musc_del].pop(idx_del)
-                    if not bd[musc_del]:
-                        del bd[musc_del]
-                    guardar_bd(bd)
-                    st.success(f"Ejercicio '{obtener_nombre(eliminado)}' eliminado.")
-                    st.rerun()
-                else:
-                    st.warning("Marca la casilla de confirmación antes de eliminar.")
-
-    elif password:
+        elif accion == "Borrar ejercicio":
+            if not bd:
+                st.info("No hay ejercicios para borrar.")
+            else:
+                musculo_del = st.selectbox("Grupo muscular", list(bd.keys()))
+                nombres_del = [e["nombre"] for e in bd[musculo_del]]
+                idx_del = st.selectbox("Ejercicio a eliminar", range(len(nombres_del)), format_func=lambda i: nombres_del[i])
+                if st.button("Eliminar definitivamente"):
+                    ej_borrado = bd[musculo_del].pop(idx_del)
+                    if not bd[musculo_del]:
+                        del bd[musculo_del]
+                    ruta_img_del = ej_borrado.get("imagen", "")
+                    if ruta_img_del and not ruta_img_del.startswith("http") and GITHUB_TOKEN:
+                        borrar_archivo_github(ruta_img_del, f"Borrar imagen {ruta_img_del}")
+                    if guardar_bd(bd, f"Borrar ejercicio: {ej_borrado['nombre']}"):
+                        st.success(f"Ejercicio '{ej_borrado['nombre']}' eliminado de GitHub.")
+                        st.rerun()
+    elif pwd:
         st.error("Contraseña incorrecta.")
-    else:
-        st.info("Introduce tu contraseña para desbloquear el panel de administración.")
