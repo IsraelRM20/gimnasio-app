@@ -27,6 +27,58 @@
         {
             "nombre": "Flexiones",
             "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_kvu2e0kvu2e0kvu2.jpg"
+        },
+        {
+            "nombre": "Crossover en polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Crossover invertido",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press plano mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press superior barra",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press superior máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press plano máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press plano multipower",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press inclinado multipower a dos puntos",
+            "imagen": ""
+        },
+        {
+            "nombre": "Apertura inclinada",
+            "imagen": ""
+        },
+        {
+            "nombre": "Apertura plana con mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press superior mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press inclinado mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Elevación con mancuernas (como crossover invertido)",
+            "imagen": ""
         }
     ]
 }
