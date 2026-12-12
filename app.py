@@ -12,6 +12,7 @@ import streamlit as st
 from PIL import Image, ImageOps
 
 ARCHIVO_BD = "biblioteca.json"
+ANCHO_FOTO = 320  # ancho (px) de las fotos de los ejercicios en las listas
 CARPETA_IMAGENES = "imagenes"
 PASSWORD_ADMIN = st.secrets.get("ADMIN_PASSWORD", "")
 
@@ -176,19 +177,34 @@ def obtener_url_imagen(ruta_img):
 st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
 
 # --- IMAGEN DE FONDO ---
-# La imagen está en imagenes/fondo.jpg
+# La imagen está en imagenes/fondo.jpg y se ve ENTERA, pegada a la derecha de la pantalla.
 # Oscuridad de la capa (0 = nada, 1 = negro total). Sube o baja para ajustar.
-OSCURIDAD_FONDO = 0.55
+OSCURIDAD_FONDO = 0.30
+OSCURIDAD_FONDO_MOVIL = 0.60
 URL_FONDO = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/imagenes/fondo.jpg"
 
 st.markdown(
     f"""
     <style>
     .stApp {{
-        background-image: linear-gradient(rgba(0,0,0,{OSCURIDAD_FONDO}), rgba(0,0,0,{OSCURIDAD_FONDO})), url("{URL_FONDO}");
-        background-size: cover;
-        background-position: center 20%;
+        background-color: #0b0b0b;
+        background-image:
+            linear-gradient(rgba(0,0,0,{OSCURIDAD_FONDO}), rgba(0,0,0,{OSCURIDAD_FONDO})),
+            linear-gradient(to right, #0b0b0b, rgba(11,11,11,0)),
+            url("{URL_FONDO}");
+        background-size: cover, 20vh 100%, contain;
+        background-position: center, right 63.4vh top, right center;
+        background-repeat: no-repeat;
         background-attachment: fixed;
+    }}
+    @media (max-width: 800px) {{
+        .stApp {{
+            background-image:
+                linear-gradient(rgba(0,0,0,{OSCURIDAD_FONDO_MOVIL}), rgba(0,0,0,{OSCURIDAD_FONDO_MOVIL})),
+                url("{URL_FONDO}");
+            background-size: cover, contain;
+            background-position: center, center top;
+        }}
     }}
     </style>
     """,
@@ -220,13 +236,13 @@ with tab_ver:
                 continue
             encontrados += len(visibles)
             with st.expander(f"{musculo.upper()} — ({len(visibles)} ejercicios)", expanded=bool(busqueda)):
-                cols = st.columns(3)
                 for i, ej in enumerate(visibles):
-                    with cols[i % 3]:
-                        st.markdown(f"**{ej['nombre']}**")
-                        url = obtener_url_imagen(ej.get("imagen", ""))
-                        if url:
-                            st.image(url, use_container_width=True)
+                    if i > 0:
+                        st.divider()
+                    st.markdown(f"### {ej['nombre']}")
+                    url = obtener_url_imagen(ej.get("imagen", ""))
+                    if url:
+                        st.image(url, width=ANCHO_FOTO)
         if busqueda and encontrados == 0:
             st.info("No se ha encontrado ningún ejercicio con ese nombre.")
 
@@ -246,13 +262,13 @@ with tab_rutina:
                 if cantidad > 0:
                     st.markdown(f"### {musculo}")
                     elegidos = random.sample(bd[musculo], cantidad)
-                    cols = st.columns(min(3, cantidad))
                     for i, ej in enumerate(elegidos):
-                        with cols[i % 3]:
-                            st.markdown(f"**{ej['nombre']}**")
-                            url = obtener_url_imagen(ej.get("imagen", ""))
-                            if url:
-                                st.image(url, use_container_width=True)
+                        if i > 0:
+                            st.divider()
+                        st.markdown(f"#### {i + 1}. {ej['nombre']}")
+                        url = obtener_url_imagen(ej.get("imagen", ""))
+                        if url:
+                            st.image(url, width=ANCHO_FOTO)
 
 with tab_admin:
     st.subheader("Panel de Administración")
