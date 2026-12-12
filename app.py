@@ -9,7 +9,7 @@ import streamlit as st
 
 ARCHIVO_BD = "biblioteca.json"
 CARPETA_IMAGENES = "imagenes"
-PASSWORD_ADMIN = "47392954-Mm"
+PASSWORD_ADMIN = st.secrets.get("ADMIN_PASSWORD", "")
 
 GITHUB_TOKEN = st.secrets.get("GITHUB_TOKEN", "")
 GITHUB_REPO = st.secrets.get("GITHUB_REPO", "IsraelRM20/gimnasio-app")
@@ -148,7 +148,7 @@ with tab_rutina:
 with tab_admin:
     st.subheader("Panel de Administración")
     pwd = st.text_input("Contraseña de administrador", type="password")
-    if pwd == PASSWORD_ADMIN:
+    if PASSWORD_ADMIN and pwd == PASSWORD_ADMIN:
         accion = st.radio("¿Qué quieres hacer?", ["Añadir ejercicio", "Editar ejercicio", "Borrar ejercicio"], horizontal=True)
 
         if accion == "Añadir ejercicio":
