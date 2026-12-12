@@ -17,7 +17,10 @@ PASSWORD_ADMIN = st.secrets.get("ADMIN_PASSWORD", "")
 
 GITHUB_TOKEN = st.secrets.get("GITHUB_TOKEN", "")
 GITHUB_REPO = st.secrets.get("GITHUB_REPO", "IsraelRM20/gimnasio-app")
-GITHUB_BRANCH = st.secrets.get("GITHUB_BRANCH", "main")
+GITHUB_BRANCH = st.secrets.get("GITHUB_BRANCH", "main")  # rama del código (la que vigila Streamlit)
+# Rama donde se guardan los datos (biblioteca.json y fotos nuevas). Al ser distinta de la del código,
+# guardar un ejercicio NO reinicia la web.
+DATA_BRANCH = st.secrets.get("GITHUB_DATA_BRANCH", "datos")
 
 
 def github_api(ruta, metodo="GET", payload=None):
@@ -25,7 +28,7 @@ def github_api(ruta, metodo="GET", payload=None):
         return None
     url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{urllib.parse.quote(ruta)}"
     if metodo == "GET":
-        url += f"?ref={GITHUB_BRANCH}"
+        url += f"?ref={DATA_BRANCH}"
     headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
@@ -49,7 +52,7 @@ def subir_archivo_github(ruta_repo, contenido_bytes, mensaje):
     payload = {
         "message": mensaje,
         "content": base64.b64encode(contenido_bytes).decode("utf-8"),
-        "branch": GITHUB_BRANCH,
+        "branch": DATA_BRANCH,
     }
     if actual and "sha" in actual:
         payload["sha"] = actual["sha"]
@@ -63,30 +66,44 @@ def borrar_archivo_github(ruta_repo, mensaje):
     payload = {
         "message": mensaje,
         "sha": actual["sha"],
-        "branch": GITHUB_BRANCH,
+        "branch": DATA_BRANCH,
     }
     return github_api(ruta_repo, "DELETE", payload) is not None
 
 
-def cargar_bd():
-    if GITHUB_TOKEN:
-        datos_gh = github_api(ARCHIVO_BD, "GET")
-        if datos_gh and "content" in datos_gh:
-            contenido = base64.b64decode(datos_gh["content"]).decode("utf-8")
-            return json.loads(contenido)
+def leer_bd_local():
     if not os.path.exists(ARCHIVO_BD):
         return {}
-    with open(ARCHIVO_BD, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(ARCHIVO_BD, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def cargar_bd(forzar=False):
+    """Devuelve (bd, ok). ok=False si no se pudo leer la versión real guardada en GitHub."""
+    cache = st.session_state.get("bd_cache")
+    if cache and not forzar and time.time() - cache["t"] < 60:
+        return cache["bd"], cache["ok"]
+    if not GITHUB_TOKEN:
+        return leer_bd_local(), False
+    datos_gh = github_api(ARCHIVO_BD, "GET")
+    if datos_gh and "content" in datos_gh:
+        bd = json.loads(base64.b64decode(datos_gh["content"]).decode("utf-8"))
+        ok = True
+    else:
+        bd, ok = leer_bd_local(), False
+    st.session_state["bd_cache"] = {"bd": bd, "ok": ok, "t": time.time()}
+    return bd, ok
 
 
 def guardar_bd(bd, mensaje="Actualizar biblioteca.json desde la web"):
     contenido_str = json.dumps(bd, indent=4, ensure_ascii=False)
-    with open(ARCHIVO_BD, "w", encoding="utf-8") as f:
-        f.write(contenido_str)
-    if GITHUB_TOKEN:
-        return subir_archivo_github(ARCHIVO_BD, contenido_str.encode("utf-8"), mensaje)
-    return True
+    if subir_archivo_github(ARCHIVO_BD, contenido_str.encode("utf-8"), mensaje):
+        st.session_state["bd_cache"] = {"bd": bd, "ok": True, "t": time.time()}
+        return True
+    return False
 
 
 def normalizar_ejercicio(nombre):
@@ -153,7 +170,7 @@ def obtener_url_imagen(ruta_img):
         return ruta_img
     if os.path.exists(ruta_img):
         return ruta_img
-    return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{urllib.parse.quote(ruta_img)}"
+    return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{DATA_BRANCH}/{urllib.parse.quote(ruta_img)}"
 
 
 st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
@@ -180,7 +197,9 @@ st.markdown(
 
 st.title("Mi Biblioteca de Gimnasio")
 
-bd = cargar_bd()
+bd, bd_ok = cargar_bd()
+if not bd_ok:
+    st.warning("No se ha podido leer la biblioteca actualizada desde GitHub. Se muestra una copia que puede estar desactualizada.")
 
 tab_ver, tab_rutina, tab_admin = st.tabs([
     "📋 Ver biblioteca",
@@ -243,10 +262,16 @@ with tab_admin:
             tipo, texto = st.session_state.pop("aviso")
             getattr(st, tipo)(texto)
 
+        bd, bd_ok = cargar_bd(forzar=True)  # el administrador siempre trabaja con los datos más recientes
         if not GITHUB_TOKEN:
             st.error(
                 "Falta GITHUB_TOKEN en los Secrets de Streamlit. Sin él, los cambios no se guardarían "
                 "de forma permanente, así que el panel está bloqueado."
+            )
+        elif not bd_ok:
+            st.error(
+                "No se ha podido leer la biblioteca desde GitHub (¿token caducado o sin permisos, o falta la rama "
+                f"'{DATA_BRANCH}'?). Para no perder datos, el panel está bloqueado."
             )
         else:
             accion = st.radio(
