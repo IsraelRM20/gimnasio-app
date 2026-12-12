@@ -96,6 +96,26 @@ def obtener_url_imagen(ruta_img):
 
 
 st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
+# --- IMAGEN DE FONDO ---
+# La imagen está en imagenes/fondo.jpg
+# Oscuridad de la capa (0 = nada, 1 = negro total). Sube o baja para ajustar.
+OSCURIDAD_FONDO = 0.55
+URL_FONDO = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/imagenes/fondo.jpg"
+
+st.markdown(
+    f"""
+    <style>
+    .stApp {{
+        background-image: linear-gradient(rgba(0,0,0,{OSCURIDAD_FONDO}), rgba(0,0,0,{OSCURIDAD_FONDO})), url("{URL_FONDO}");
+        background-size: cover;
+        background-position: center 20%;
+        background-attachment: fixed;
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("Mi Biblioteca de Gimnasio")
 
 bd = cargar_bd()
