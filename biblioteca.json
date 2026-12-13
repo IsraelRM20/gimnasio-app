@@ -184,5 +184,51 @@
             "nombre": "Concentrado en banco scott",
             "imagen": "imagenes/images-1797165370.jpg"
         }
+    ],
+    "Tríceps": [
+        {
+            "nombre": "Extensión con cuerda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión barra corta polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press francés mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión a dos brazos poleas bajas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Patada en polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Samurai con cuerda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Katana polea a un brazo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión cuerda sobre la cabeza polea alta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión polea a un brazo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Fondo en banco",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión barra ancha arriba polea",
+            "imagen": ""
+        }
     ]
 }
