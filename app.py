@@ -174,6 +174,22 @@ def obtener_url_imagen(ruta_img):
     return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{DATA_BRANCH}/{urllib.parse.quote(ruta_img)}"
 
 
+def sustituir_ejercicio(musculo, i):
+    """Cambia el ejercicio nº i de la rutina por otro del mismo músculo.
+    Evita los que ya están en la rutina y los que acabas de descartar (salvo que no quede otra opción)."""
+    s = st.session_state
+    actual = s["rutina"][musculo]
+    pool = s["rutina_pool"][musculo]
+    s["rutina_descartados"].setdefault(musculo, []).append(actual[i]["nombre"])
+    en_rutina = {e["nombre"] for e in actual}
+    descartados = set(s["rutina_descartados"][musculo])
+    nuevos = [e for e in pool if e["nombre"] not in en_rutina and e["nombre"] not in descartados]
+    if not nuevos:
+        nuevos = [e for e in pool if e["nombre"] not in en_rutina]
+    if nuevos:
+        actual[i] = random.choice(nuevos)
+
+
 st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
 
 # --- IMAGEN DE FONDO ---
@@ -258,17 +274,35 @@ with tab_rutina:
                     f"Ejercicios de {musculo}", 0, len(ejercicios), min(2, len(ejercicios))
                 )
         if st.button("Generar rutina aleatoria"):
-            for musculo, cantidad in seleccion.items():
-                if cantidad > 0:
-                    st.markdown(f"### {musculo}")
-                    elegidos = random.sample(bd[musculo], cantidad)
-                    for i, ej in enumerate(elegidos):
-                        if i > 0:
-                            st.divider()
-                        st.markdown(f"#### {i + 1}. {ej['nombre']}")
-                        url = obtener_url_imagen(ej.get("imagen", ""))
-                        if url:
-                            st.image(url, width=ANCHO_FOTO)
+            st.session_state["rutina"] = {
+                m: random.sample(bd[m], c) for m, c in seleccion.items() if c > 0
+            }
+            st.session_state["rutina_pool"] = {m: list(bd[m]) for m in st.session_state["rutina"]}
+            st.session_state["rutina_descartados"] = {}
+
+        rutina = st.session_state.get("rutina")
+        if rutina:
+            st.caption("¿Un ejercicio no te convence? Pulsa «Sustituir por otro» y se cambia por otro del mismo músculo.")
+            for musculo, ejercicios_rutina in rutina.items():
+                st.markdown(f"### {musculo}")
+                pool = st.session_state["rutina_pool"][musculo]
+                for i, ej in enumerate(ejercicios_rutina):
+                    if i > 0:
+                        st.divider()
+                    st.markdown(f"#### {i + 1}. {ej['nombre']}")
+                    url = obtener_url_imagen(ej.get("imagen", ""))
+                    if url:
+                        st.image(url, width=ANCHO_FOTO)
+                    en_rutina = {e["nombre"] for e in ejercicios_rutina}
+                    hay_otros = any(e["nombre"] not in en_rutina for e in pool)
+                    st.button(
+                        "🔄 Sustituir por otro",
+                        key=f"sust_{musculo}_{i}",
+                        on_click=sustituir_ejercicio,
+                        args=(musculo, i),
+                        disabled=not hay_otros,
+                        help=None if hay_otros else "No quedan más ejercicios de este músculo para cambiar.",
+                    )
 
 with tab_admin:
     st.subheader("Panel de Administración")
