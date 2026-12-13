@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import streamlit as st
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ARCHIVO_BD = "biblioteca.json"
 ANCHO_FOTO = 320  # ancho (px) de las fotos de los ejercicios en las listas
@@ -190,6 +190,162 @@ def sustituir_ejercicio(musculo, i):
         actual[i] = random.choice(nuevos)
 
 
+def fecha_hoy(formato="%Y-%m-%d"):
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Madrid")).strftime(formato)
+    except Exception:
+        return time.strftime(formato)
+
+
+PDF_ANCHO, PDF_ALTO = 1240, 1754  # A4 a 150 puntos por pulgada
+PDF_COLOR_ACENTO = (214, 40, 57)
+PDF_COLOR_TEXTO = (28, 28, 28)
+PDF_COLOR_GRIS = (120, 120, 120)
+PDF_COLOR_FONDO_FOTO = (233, 239, 239)
+
+
+def _fuente(tam, negrita=False):
+    nombre = "DejaVuSans-Bold.ttf" if negrita else "DejaVuSans.ttf"
+    try:
+        base = os.path.dirname(os.path.abspath(__file__))
+    except NameError:
+        base = os.getcwd()
+    for ruta in (
+        os.path.join(base, "fuentes", nombre),
+        f"/usr/share/fonts/truetype/dejavu/{nombre}",
+        f"/usr/share/fonts/dejavu/{nombre}",
+    ):
+        if os.path.exists(ruta):
+            try:
+                return ImageFont.truetype(ruta, tam)
+            except OSError:
+                pass
+    return ImageFont.load_default(size=tam)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def bytes_imagen(ruta):
+    """Descarga los bytes de la foto de un ejercicio (None si no se puede)."""
+    if not ruta:
+        return None
+    try:
+        if os.path.exists(ruta):
+            with open(ruta, "rb") as f:
+                return f.read()
+        headers = {"User-Agent": "GymFit-App"}
+        if ruta.startswith("http"):
+            url = ruta
+        elif GITHUB_TOKEN:
+            url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{urllib.parse.quote(ruta)}?ref={DATA_BRANCH}"
+            headers.update({"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github.raw+json"})
+        else:
+            url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{DATA_BRANCH}/{urllib.parse.quote(ruta)}"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
+            return r.read()
+    except Exception:
+        return None
+
+
+def _partir_texto(texto, fuente, ancho_max, max_lineas=2):
+    palabras, lineas, actual = texto.split(), [], ""
+    for p in palabras:
+        prueba = f"{actual} {p}".strip()
+        if fuente.getlength(prueba) <= ancho_max or not actual:
+            actual = prueba
+        else:
+            lineas.append(actual)
+            actual = p
+    lineas.append(actual)
+    if len(lineas) > max_lineas:
+        lineas = lineas[:max_lineas]
+        while lineas[-1] and fuente.getlength(lineas[-1] + "…") > ancho_max:
+            lineas[-1] = lineas[-1][:-1]
+        lineas[-1] += "…"
+    return lineas
+
+
+def generar_pdf(rutina):
+    """Crea un PDF (A4) con la rutina: músculo, nombre del ejercicio y su foto. Devuelve los bytes."""
+    M, SEP = 70, 40
+    ANCHO_CELDA = (PDF_ANCHO - 2 * M - SEP) // 2
+    ALTO_FOTO = round(ANCHO_CELDA * 768 / 1408)
+    ALTO_TITULO = 78
+    ALTO_CELDA = ALTO_TITULO + ALTO_FOTO + 36
+    ALTO_CABECERA_MUSCULO = 84
+    LIMITE = PDF_ALTO - M - 30
+
+    f_titulo, f_fecha = _fuente(54, True), _fuente(26)
+    f_musculo, f_ej, f_peq = _fuente(34, True), _fuente(27, True), _fuente(22)
+
+    paginas = []
+
+    def nueva_pagina():
+        im = Image.new("RGB", (PDF_ANCHO, PDF_ALTO), (255, 255, 255))
+        paginas.append(im)
+        return im, ImageDraw.Draw(im)
+
+    pag, d = nueva_pagina()
+    d.text((M, M), "Mi rutina de gimnasio", font=f_titulo, fill=PDF_COLOR_TEXTO)
+    d.text((M, M + 74), fecha_hoy("%d/%m/%Y"), font=f_fecha, fill=PDF_COLOR_GRIS)
+    d.rectangle((M, M + 118, PDF_ANCHO - M, M + 123), fill=PDF_COLOR_ACENTO)
+    y = M + 160
+
+    def cabecera_musculo(texto):
+        d.rounded_rectangle((M, y, PDF_ANCHO - M, y + 64), radius=10, fill=PDF_COLOR_ACENTO)
+        d.text((M + 24, y + 12), texto.upper(), font=f_musculo, fill=(255, 255, 255))
+
+    for musculo, ejs in rutina.items():
+        filas = [ejs[i:i + 2] for i in range(0, len(ejs), 2)]
+        for r, fila in enumerate(filas):
+            nueva = False
+            necesario = ALTO_CELDA + (ALTO_CABECERA_MUSCULO if r == 0 else 0)
+            if y + necesario > LIMITE and y > M + 200:
+                pag, d = nueva_pagina()
+                y, nueva = M, True
+            if r == 0:
+                cabecera_musculo(musculo)
+                y += ALTO_CABECERA_MUSCULO
+            elif nueva:
+                cabecera_musculo(f"{musculo} (continuación)")
+                y += ALTO_CABECERA_MUSCULO
+            for c, ej in enumerate(fila):
+                x = M + c * (ANCHO_CELDA + SEP)
+                n = r * 2 + c + 1
+                lineas = _partir_texto(f"{n}. {ej['nombre']}", f_ej, ANCHO_CELDA)
+                for k, linea in enumerate(lineas):
+                    d.text((x, y + k * 34), linea, font=f_ej, fill=PDF_COLOR_TEXTO)
+                yf = y + ALTO_TITULO
+                datos = bytes_imagen(ej.get("imagen", ""))
+                foto = None
+                if datos:
+                    try:
+                        foto = ImageOps.exif_transpose(Image.open(io.BytesIO(datos))).convert("RGB")
+                    except Exception:
+                        foto = None
+                caja = Image.new("RGB", (ANCHO_CELDA, ALTO_FOTO), PDF_COLOR_FONDO_FOTO)
+                if foto:
+                    foto.thumbnail((ANCHO_CELDA, ALTO_FOTO), Image.LANCZOS)
+                    caja.paste(foto, ((ANCHO_CELDA - foto.width) // 2, (ALTO_FOTO - foto.height) // 2))
+                pag.paste(caja, (x, yf))
+                if not foto:
+                    txt = "(sin foto)"
+                    d.text((x + (ANCHO_CELDA - f_peq.getlength(txt)) / 2, yf + ALTO_FOTO / 2 - 12), txt, font=f_peq, fill=PDF_COLOR_GRIS)
+                d.rectangle((x, yf, x + ANCHO_CELDA - 1, yf + ALTO_FOTO - 1), outline=(205, 210, 210), width=2)
+            y += ALTO_CELDA
+        y += 14
+
+    total = len(paginas)
+    for i, p in enumerate(paginas, 1):
+        txt = f"Página {i} de {total}"
+        ImageDraw.Draw(p).text((PDF_ANCHO - M - f_peq.getlength(txt), PDF_ALTO - M + 10), txt, font=f_peq, fill=PDF_COLOR_GRIS)
+
+    buf = io.BytesIO()
+    paginas[0].save(buf, format="PDF", resolution=150.0, save_all=True, append_images=paginas[1:], quality=90)
+    return buf.getvalue()
+
+
 st.set_page_config(page_title="Mi Biblioteca de Gimnasio", page_icon="🏋️", layout="wide")
 
 # --- IMAGEN DE FONDO ---
@@ -283,6 +439,24 @@ with tab_rutina:
         rutina = st.session_state.get("rutina")
         if rutina:
             st.caption("¿Un ejercicio no te convence? Pulsa «Sustituir por otro» y se cambia por otro del mismo músculo.")
+            firma = json.dumps({m: [e["nombre"] for e in ejs] for m, ejs in rutina.items()}, ensure_ascii=False)
+            if st.button("📄 Crear PDF de la rutina"):
+                with st.spinner("Creando el PDF con las fotos…"):
+                    try:
+                        st.session_state["pdf_rutina"] = {"firma": firma, "datos": generar_pdf(rutina)}
+                    except Exception:
+                        st.session_state.pop("pdf_rutina", None)
+                        st.error("No se pudo crear el PDF. Inténtalo de nuevo.")
+            pdf_r = st.session_state.get("pdf_rutina")
+            if pdf_r and pdf_r["firma"] == firma:
+                st.download_button(
+                    "⬇️ Descargar PDF",
+                    data=pdf_r["datos"],
+                    file_name=f"rutina-{fecha_hoy()}.pdf",
+                    mime="application/pdf",
+                )
+            elif pdf_r:
+                st.caption("Has cambiado la rutina: vuelve a pulsar «Crear PDF» para que incluya los cambios.")
             for musculo, ejercicios_rutina in rutina.items():
                 st.markdown(f"### {musculo}")
                 pool = st.session_state["rutina_pool"][musculo]
