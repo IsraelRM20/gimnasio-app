@@ -76,5 +76,79 @@
             "nombre": "Crossover invertido con mancuernas",
             "imagen": "imagenes/gemini-generated-image-88wqff88wqff88wq-1797117044.jpg"
         }
+    ],
+    "Espalda": [
+        {
+            "nombre": "Pullover",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón abierto",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón cerrado",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón supino barra corta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón con cuerdas en polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Jalón unilateral",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo gironda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo gironda barra larga",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo unilateral polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo alto hacia el pecho supino barra corta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Tracción en poleas altas de rodillas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Serrato con cuerda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Serrato con barra corta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Serrato con barra larga",
+            "imagen": ""
+        },
+        {
+            "nombre": "Falsas dominadas",
+            "imagen": ""
+        }
     ]
 }
