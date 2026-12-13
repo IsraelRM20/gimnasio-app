@@ -142,5 +142,59 @@
             "nombre": "Jalón unilateral en máquina",
             "imagen": "imagenes/gemini-generated-image-ut9ev8ut9ev8ut9e-1797163854.jpg"
         }
+    ],
+    "Bíceps": [
+        {
+            "nombre": "Curl barra V en polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl con kettlebell",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl simultáneo en banco inclinado",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl poleas bajas simultáneo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl polea alta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl bayesian polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl cuerda en polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Barra Z",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl barra corta polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Martillo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl mancuernas alterno",
+            "imagen": ""
+        },
+        {
+            "nombre": "Curl mancuernas predicador",
+            "imagen": ""
+        },
+        {
+            "nombre": "Concentrado en predicador",
+            "imagen": ""
+        }
     ]
 }
