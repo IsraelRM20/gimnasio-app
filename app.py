@@ -289,7 +289,7 @@ def elegir_variado(candidatos, n, ya=()):
 def sustituir_ejercicio(musculo, i):
     """Cambia el ejercicio nº i de la rutina por otro del mismo músculo.
     Evita los que ya están en la rutina y los que acabas de descartar (salvo que no quede otra opción).
-    Con la rutina variada activada, elige el que menos se parezca al resto de la rutina."""
+    Elige el que menos se parezca al resto de la rutina."""
     s = st.session_state
     actual = s["rutina"][musculo]
     pool = s["rutina_pool"][musculo]
@@ -300,15 +300,12 @@ def sustituir_ejercicio(musculo, i):
     if not nuevos:
         nuevos = [e for e in pool if e["nombre"] not in en_rutina]
     if nuevos:
-        if s.get("rutina_variada", True):
-            resto = [e for j, e in enumerate(actual) if j != i]
-            # Mejor uno que no repita movimiento y ángulo; si solo quedan descartados que lo cumplan, se usan.
-            libres = [e for e in nuevos if not choca_con(e, resto)]
-            if not libres:
-                libres = [e for e in pool if e["nombre"] not in en_rutina and not choca_con(e, resto)]
-            actual[i] = elegir_variado(libres or nuevos, 1, ya=resto)[0]
-        else:
-            actual[i] = random.choice(nuevos)
+        resto = [e for j, e in enumerate(actual) if j != i]
+        # Mejor uno que no repita movimiento y ángulo; si solo quedan descartados que lo cumplan, se usan.
+        libres = [e for e in nuevos if not choca_con(e, resto)]
+        if not libres:
+            libres = [e for e in pool if e["nombre"] not in en_rutina and not choca_con(e, resto)]
+        actual[i] = elegir_variado(libres or nuevos, 1, ya=resto)[0]
 
 
 def fecha_hoy(formato="%Y-%m-%d"):
@@ -550,17 +547,9 @@ with tab_rutina:
                 seleccion[musculo] = st.slider(
                     f"Ejercicios de {musculo}", 0, len(ejercicios), min(2, len(ejercicios))
                 )
-        variada = st.checkbox(
-            "🧠 Rutina variada",
-            value=True,
-            help="Mezcla distintos tipos de ejercicio (un press, una apertura…) y evita repetir el mismo "
-                 "movimiento con el mismo ángulo, por ejemplo cuatro press planos.",
-        )
-        if st.button("Generar rutina aleatoria"):
-            st.session_state["rutina_variada"] = variada
+        if st.button("Generar rutina"):
             st.session_state["rutina"] = {
-                m: (elegir_variado(bd[m], c) if variada else random.sample(bd[m], c))
-                for m, c in seleccion.items() if c > 0
+                m: elegir_variado(bd[m], c) for m, c in seleccion.items() if c > 0
             }
             st.session_state["rutina_pool"] = {m: list(bd[m]) for m in st.session_state["rutina"]}
             st.session_state["rutina_descartados"] = {}
