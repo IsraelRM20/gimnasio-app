@@ -5,6 +5,7 @@ import os
 import random
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -174,9 +175,121 @@ def obtener_url_imagen(ruta_img):
     return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{DATA_BRANCH}/{urllib.parse.quote(ruta_img)}"
 
 
+# --- Rutina variada: reconoce el tipo de cada ejercicio para no repetir el mismo movimiento ---
+def _sin_tildes(texto):
+    return "".join(c for c in unicodedata.normalize("NFD", texto.lower()) if unicodedata.category(c) != "Mn")
+
+
+# (tipo, patrón) en orden: gana el primero que encaja.
+REGLAS_TIPO = [
+    ("serrato", r"serrato"),
+    ("pullover", r"pullover"),
+    ("martillo", r"martillo"),
+    ("extension_cabeza", r"katana|tras nuca|sobre la cabeza|por encima"),
+    ("frances", r"frances"),
+    ("patada", r"patada"),
+    ("predicador", r"predicador|scott|concentrado|curl en maquina"),
+    ("estiramiento", r"bayesian|banco inclinado"),
+    ("fondos", r"fondo"),
+    ("flexiones", r"flexion"),
+    ("apertura", r"apertura|crossover|cruce|contractora|pec deck"),
+    ("press", r"press"),
+    ("jalon", r"jalon|dominada|traccion"),
+    ("remo", r"remo"),
+    ("curl", r"curl|barra z"),
+    ("extension", r"extension"),
+    ("elevacion", r"elevacion|pajaro|vuelos"),
+    ("sentadilla", r"sentadilla|hack|goblet"),
+    ("prensa", r"prensa"),
+    ("zancada", r"zancada|bulgara|desplante"),
+    ("peso_muerto", r"peso muerto|buenos dias"),
+    ("cadera", r"hip thrust|puente|patada de gluteo"),
+    ("femoral", r"femoral|isquio"),
+    ("gemelo", r"gemelo|talon|soleo"),
+    ("abdominal", r"crunch|abdominal|plancha|encogimiento|rueda"),
+]
+
+REGLAS_EQUIPO = [
+    ("mancuerna", r"mancuerna"),
+    ("multipower", r"multipower"),
+    ("kettlebell", r"kettlebell|pesa rusa"),
+    ("maquina", r"maquina|contractora"),
+    ("polea", r"polea|cuerda|cable|crossover|cruce|gironda|jalon|katana"),
+    ("barra", r"barra"),
+    ("corporal", r"flexion|dominada|fondo en banco"),
+]
+
+
+def clasificar_ejercicio(nombre):
+    """Devuelve (tipo, variante, equipo). Dos ejercicios con el mismo tipo y variante
+    trabajan casi lo mismo (por ejemplo, dos press planos)."""
+    t = _sin_tildes(nombre)
+    tipo = next((k for k, pat in REGLAS_TIPO if re.search(pat, t)), None)
+    if tipo is None:
+        tipo = (t.split() or ["otro"])[0]
+    equipo = next((k for k, pat in REGLAS_EQUIPO if re.search(pat, t)), "")
+    if re.search(r"crossover invertido|de abajo", t):
+        variante = "bajo"
+    elif re.search(r"crossover|cruce", t):
+        variante = "alto"
+    elif re.search(r"\bplan[oa]s?\b", t):
+        variante = "plano"
+    elif re.search(r"inclinad|superior", t):
+        variante = "inclinado"
+    elif re.search(r"declinad", t):
+        variante = "declinado"
+    elif tipo == "jalon":
+        variante = next((v for v in ("supino", "cerrado", "abierto", "unilateral", "cuerda", "dominada", "traccion")
+                         if v in t), equipo or "base")
+    else:
+        variante = equipo or "base"
+    return tipo, variante, equipo
+
+
+def _penalizacion(ej, elegidos, tam):
+    """Cuanto más se parezca `ej` a lo ya elegido, más puntos (peor). Un poco de azar para que cambie cada vez.
+    `tam` dice cuántos ejercicios hay de cada tipo: los tipos con un solo ejercicio (p. ej. flexiones)
+    llevan un pequeño castigo para que no salgan siempre solo por ser "distintos"."""
+    tipo, variante, equipo = clasificar_ejercicio(ej["nombre"])
+    p = random.random() * 1.5 + {1: 2.4, 2: 1.2}.get(tam.get(tipo, 3), 0)
+    for otro in elegidos:
+        t2, v2, e2 = clasificar_ejercicio(otro["nombre"])
+        if t2 == tipo and v2 == variante:
+            p += 10      # mismo movimiento y mismo ángulo: lo que queremos evitar
+        elif t2 == tipo:
+            p += 2       # mismo movimiento con otro ángulo: vale, pero mejor variar
+        if e2 == equipo and equipo:
+            p += 0.7     # mismo material
+    return p
+
+
+def choca_con(ej, otros):
+    """True si `ej` repite el mismo movimiento y ángulo que alguno de `otros`."""
+    clave = clasificar_ejercicio(ej["nombre"])[:2]
+    return any(clasificar_ejercicio(o["nombre"])[:2] == clave for o in otros)
+
+
+def elegir_variado(candidatos, n, ya=()):
+    """Elige n ejercicios distintos entre sí. `ya` son los que ya están en la rutina."""
+    elegidos = list(ya)
+    restantes = list(candidatos)
+    tam = {}
+    for e in list(candidatos) + elegidos:
+        t = clasificar_ejercicio(e["nombre"])[0]
+        tam[t] = tam.get(t, 0) + 1
+    nuevos = []
+    while restantes and len(nuevos) < n:
+        mejor = min(restantes, key=lambda e: _penalizacion(e, elegidos, tam))
+        restantes.remove(mejor)
+        elegidos.append(mejor)
+        nuevos.append(mejor)
+    return nuevos
+
+
 def sustituir_ejercicio(musculo, i):
     """Cambia el ejercicio nº i de la rutina por otro del mismo músculo.
-    Evita los que ya están en la rutina y los que acabas de descartar (salvo que no quede otra opción)."""
+    Evita los que ya están en la rutina y los que acabas de descartar (salvo que no quede otra opción).
+    Con la rutina variada activada, elige el que menos se parezca al resto de la rutina."""
     s = st.session_state
     actual = s["rutina"][musculo]
     pool = s["rutina_pool"][musculo]
@@ -187,7 +300,15 @@ def sustituir_ejercicio(musculo, i):
     if not nuevos:
         nuevos = [e for e in pool if e["nombre"] not in en_rutina]
     if nuevos:
-        actual[i] = random.choice(nuevos)
+        if s.get("rutina_variada", True):
+            resto = [e for j, e in enumerate(actual) if j != i]
+            # Mejor uno que no repita movimiento y ángulo; si solo quedan descartados que lo cumplan, se usan.
+            libres = [e for e in nuevos if not choca_con(e, resto)]
+            if not libres:
+                libres = [e for e in pool if e["nombre"] not in en_rutina and not choca_con(e, resto)]
+            actual[i] = elegir_variado(libres or nuevos, 1, ya=resto)[0]
+        else:
+            actual[i] = random.choice(nuevos)
 
 
 def fecha_hoy(formato="%Y-%m-%d"):
@@ -429,9 +550,17 @@ with tab_rutina:
                 seleccion[musculo] = st.slider(
                     f"Ejercicios de {musculo}", 0, len(ejercicios), min(2, len(ejercicios))
                 )
+        variada = st.checkbox(
+            "🧠 Rutina variada",
+            value=True,
+            help="Mezcla distintos tipos de ejercicio (un press, una apertura…) y evita repetir el mismo "
+                 "movimiento con el mismo ángulo, por ejemplo cuatro press planos.",
+        )
         if st.button("Generar rutina aleatoria"):
+            st.session_state["rutina_variada"] = variada
             st.session_state["rutina"] = {
-                m: random.sample(bd[m], c) for m, c in seleccion.items() if c > 0
+                m: (elegir_variado(bd[m], c) if variada else random.sample(bd[m], c))
+                for m, c in seleccion.items() if c > 0
             }
             st.session_state["rutina_pool"] = {m: list(bd[m]) for m in st.session_state["rutina"]}
             st.session_state["rutina_descartados"] = {}
