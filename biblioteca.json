@@ -222,5 +222,99 @@
             "nombre": "Fondo en banco",
             "imagen": "imagenes/images-1797166667.jpg"
         }
+    ],
+    "Piernas": [
+        {
+            "nombre": "Peso muerto",
+            "imagen": ""
+        },
+        {
+            "nombre": "Peso muerto en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla multipower",
+            "imagen": ""
+        },
+        {
+            "nombre": "Prensa",
+            "imagen": ""
+        },
+        {
+            "nombre": "Gemelos",
+            "imagen": ""
+        },
+        {
+            "nombre": "Extensión de cuádriceps en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Femoral tumbado",
+            "imagen": ""
+        },
+        {
+            "nombre": "Femoral de pie",
+            "imagen": ""
+        },
+        {
+            "nombre": "Hip thrust",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla sumo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla goblet con calzos",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla sissy",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sissy isométrica en pared",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla hack",
+            "imagen": ""
+        },
+        {
+            "nombre": "Sentadilla hack a una pierna",
+            "imagen": ""
+        },
+        {
+            "nombre": "Patada de glúteo",
+            "imagen": ""
+        },
+        {
+            "nombre": "Zancadas estáticas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Zancadas hacia atrás",
+            "imagen": ""
+        },
+        {
+            "nombre": "Zancada hacia delante",
+            "imagen": ""
+        },
+        {
+            "nombre": "Zancada hacia atrás alterno",
+            "imagen": ""
+        },
+        {
+            "nombre": "Subidas al banco",
+            "imagen": ""
+        },
+        {
+            "nombre": "Abductores",
+            "imagen": ""
+        },
+        {
+            "nombre": "Aductores",
+            "imagen": ""
+        }
     ]
 }
