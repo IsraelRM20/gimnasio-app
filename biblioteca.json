@@ -1,12 +1,40 @@
 {
     "Pecho": [
         {
-            "nombre": "Press plano barra",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn.jpg"
+            "nombre": "Apertura inclinada con mancuernas",
+            "imagen": "imagenes/images-1797116426.jpg"
+        },
+        {
+            "nombre": "Apertura plana con mancuernas",
+            "imagen": "imagenes/images-1797116611.jpg"
+        },
+        {
+            "nombre": "Apertura poleas en banco plano",
+            "imagen": "imagenes/b-1797192197.jpg"
+        },
+        {
+            "nombre": "Apertura unilateral polea",
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_93rzo893rzo893rz.jpg"
         },
         {
             "nombre": "Contractora",
             "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn%20(1).jpg"
+        },
+        {
+            "nombre": "Crossover en polea",
+            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797115818.jpg"
+        },
+        {
+            "nombre": "Crossover invertido con mancuernas",
+            "imagen": "imagenes/gemini-generated-image-88wqff88wqff88wq-1797117044.jpg"
+        },
+        {
+            "nombre": "Crossover invertido en polea",
+            "imagen": "imagenes/images-1797115974.jpg"
+        },
+        {
+            "nombre": "Flexiones",
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_kvu2e0kvu2e0kvu2.jpg"
         },
         {
             "nombre": "Fondo máquina",
@@ -17,36 +45,28 @@
             "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_nvhv6xnvhv6xnvhv.jpg"
         },
         {
-            "nombre": "Apertura unilateral polea",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_93rzo893rzo893rz.jpg"
-        },
-        {
-            "nombre": "Press unilateral polea",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_fzd65ffzd65ffzd6.jpg"
-        },
-        {
-            "nombre": "Flexiones",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_kvu2e0kvu2e0kvu2.jpg"
-        },
-        {
-            "nombre": "Crossover en polea",
-            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797115818.jpg"
-        },
-        {
-            "nombre": "Crossover invertido en polea",
-            "imagen": "imagenes/images-1797115974.jpg"
-        },
-        {
-            "nombre": "Press plano mancuernas",
-            "imagen": "imagenes/images-1797116096.jpg"
-        },
-        {
             "nombre": "Press inclinado barra",
             "imagen": "imagenes/images-1797116155.jpg"
         },
         {
+            "nombre": "Press inclinado mancuernas",
+            "imagen": "imagenes/images-1797116704.jpg"
+        },
+        {
             "nombre": "Press inclinado máquina",
             "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797116247.jpg"
+        },
+        {
+            "nombre": "Press inclinado multipower",
+            "imagen": "imagenes/images-1797116341.jpg"
+        },
+        {
+            "nombre": "Press plano barra",
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn.jpg"
+        },
+        {
+            "nombre": "Press plano mancuernas",
+            "imagen": "imagenes/images-1797116096.jpg"
         },
         {
             "nombre": "Press plano máquina",
@@ -57,34 +77,14 @@
             "imagen": "imagenes/images-1797116295.jpg"
         },
         {
-            "nombre": "Press inclinado multipower",
-            "imagen": "imagenes/images-1797116341.jpg"
-        },
-        {
-            "nombre": "Apertura inclinada con mancuernas",
-            "imagen": "imagenes/images-1797116426.jpg"
-        },
-        {
-            "nombre": "Apertura plana con mancuernas",
-            "imagen": "imagenes/images-1797116611.jpg"
-        },
-        {
-            "nombre": "Press inclinado mancuernas",
-            "imagen": "imagenes/images-1797116704.jpg"
-        },
-        {
-            "nombre": "Crossover invertido con mancuernas",
-            "imagen": "imagenes/gemini-generated-image-88wqff88wqff88wq-1797117044.jpg"
-        },
-        {
-            "nombre": "Apertura poleas en banco plano",
-            "imagen": "imagenes/b-1797192197.jpg"
+            "nombre": "Press unilateral polea",
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_fzd65ffzd65ffzd6.jpg"
         }
     ],
     "Espalda": [
         {
-            "nombre": "Pullover",
-            "imagen": "imagenes/450-1000-1797161250.jpg"
+            "nombre": "Dominadas",
+            "imagen": "imagenes/450-1000-1797163144.jpg"
         },
         {
             "nombre": "Jalón abierto",
@@ -95,6 +95,10 @@
             "imagen": "imagenes/450-1000-1797161666.jpg"
         },
         {
+            "nombre": "Jalón con cuerdas en polea",
+            "imagen": "imagenes/gemini-generated-image-kmd9plkmd9plkmd9-1797162216.jpg"
+        },
+        {
             "nombre": "Jalón en máquina",
             "imagen": "imagenes/450-1000-1797161735.jpg"
         },
@@ -103,12 +107,20 @@
             "imagen": "imagenes/450-1000-1797161868.jpg"
         },
         {
-            "nombre": "Jalón con cuerdas en polea",
-            "imagen": "imagenes/gemini-generated-image-kmd9plkmd9plkmd9-1797162216.jpg"
-        },
-        {
             "nombre": "Jalón unilateral",
             "imagen": "imagenes/450-1000-1797162258.jpg"
+        },
+        {
+            "nombre": "Jalón unilateral en máquina",
+            "imagen": "imagenes/gemini-generated-image-ut9ev8ut9ev8ut9e-1797163854.jpg"
+        },
+        {
+            "nombre": "Pullover",
+            "imagen": "imagenes/450-1000-1797161250.jpg"
+        },
+        {
+            "nombre": "Remo en máquina",
+            "imagen": "imagenes/450-1000-1797162484.jpg"
         },
         {
             "nombre": "Remo gironda",
@@ -119,78 +131,66 @@
             "imagen": "imagenes/450-1000-1797162384.jpg"
         },
         {
-            "nombre": "Remo en máquina",
-            "imagen": "imagenes/450-1000-1797162484.jpg"
-        },
-        {
             "nombre": "Remo mancuernas",
             "imagen": "imagenes/450-1000-1797162597.jpg"
-        },
-        {
-            "nombre": "Tracción en poleas altas de rodillas",
-            "imagen": "imagenes/450-1000-1797162863.jpg"
-        },
-        {
-            "nombre": "Serrato con cuerda",
-            "imagen": "imagenes/450-1000-1797162927.jpg"
         },
         {
             "nombre": "Serrato con barra",
             "imagen": "imagenes/gemini-generated-image-5xmh9t5xmh9t5xmh-1797163090.jpg"
         },
         {
-            "nombre": "Dominadas",
-            "imagen": "imagenes/450-1000-1797163144.jpg"
+            "nombre": "Serrato con cuerda",
+            "imagen": "imagenes/450-1000-1797162927.jpg"
         },
         {
-            "nombre": "Jalón unilateral en máquina",
-            "imagen": "imagenes/gemini-generated-image-ut9ev8ut9ev8ut9e-1797163854.jpg"
+            "nombre": "Tracción en poleas altas de rodillas",
+            "imagen": "imagenes/450-1000-1797162863.jpg"
         }
     ],
     "Bíceps": [
         {
-            "nombre": "Curl con kettlebell",
-            "imagen": "imagenes/gemini-generated-image-dr6thqdr6thqdr6t-1797164603.jpg"
-        },
-        {
-            "nombre": "Curl simultáneo en banco inclinado",
-            "imagen": "imagenes/curl-biceps-1797164676.jpg"
-        },
-        {
-            "nombre": "Curl polea alta",
-            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164795.jpg"
-        },
-        {
-            "nombre": "Curl bayesian polea",
-            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164840.jpg"
-        },
-        {
-            "nombre": "Curl cuerda en polea",
-            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164903.jpg"
-        },
-        {
             "nombre": "Barra Z",
             "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164972.jpg"
-        },
-        {
-            "nombre": "Curl barra polea",
-            "imagen": "imagenes/images-1797165012.jpg"
-        },
-        {
-            "nombre": "Martillo",
-            "imagen": "imagenes/curl-biceps-1797165204.jpg"
-        },
-        {
-            "nombre": "Curl mancuernas",
-            "imagen": "imagenes/images-1797165296.jpg"
         },
         {
             "nombre": "Concentrado en banco scott",
             "imagen": "imagenes/images-1797165370.jpg"
         },
         {
+            "nombre": "Curl barra polea",
+            "imagen": "imagenes/images-1797165012.jpg"
+        },
+        {
+            "nombre": "Curl bayesian polea",
+            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164840.jpg"
+        },
+        {
+            "nombre": "Curl con kettlebell",
+            "imagen": "imagenes/gemini-generated-image-dr6thqdr6thqdr6t-1797164603.jpg"
+        },
+        {
+            "nombre": "Curl cuerda en polea",
+            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164903.jpg"
+        },
+        {
             "nombre": "Curl en máquina",
             "imagen": "imagenes/woman-doing-machine-bicep-preacher-or-co-1797250709.jpg"
+        },
+        {
+            "nombre": "Curl mancuernas",
+            "imagen": "imagenes/images-1797165296.jpg"
+        },
+        {
+            "nombre": "Curl polea alta",
+            "imagen": "imagenes/curl-polea-alta-dos-brazos-1797164795.jpg"
+        },
+        {
+            "nombre": "Curl simultáneo en banco inclinado",
+            "imagen": "imagenes/curl-biceps-1797164676.jpg"
+        },
+        {
+            "nombre": "Martillo",
+            "imagen": "imagenes/curl-biceps-1797165204.jpg"
         }
     ],
     "Tríceps": [
@@ -199,91 +199,31 @@
             "imagen": "imagenes/images-1797166234.jpg"
         },
         {
-            "nombre": "Press francés mancuernas",
-            "imagen": "imagenes/images-1797166299.jpg"
-        },
-        {
-            "nombre": "Patada en polea",
-            "imagen": "imagenes/images-1797166404.jpg"
-        },
-        {
             "nombre": "Extensión katana",
             "imagen": "imagenes/captura-de-pantalla-13-12-2026-135450-ww-1797166507.jpg"
-        },
-        {
-            "nombre": "Extensión tras nuca",
-            "imagen": "imagenes/images-1797166555.jpg"
         },
         {
             "nombre": "Extensión polea a un brazo",
             "imagen": "imagenes/images-1797166632.jpg"
         },
         {
+            "nombre": "Extensión tras nuca",
+            "imagen": "imagenes/images-1797166555.jpg"
+        },
+        {
             "nombre": "Fondo en banco",
             "imagen": "imagenes/images-1797166667.jpg"
+        },
+        {
+            "nombre": "Patada en polea",
+            "imagen": "imagenes/images-1797166404.jpg"
+        },
+        {
+            "nombre": "Press francés mancuernas",
+            "imagen": "imagenes/images-1797166299.jpg"
         }
     ],
     "Piernas": [
-        {
-            "nombre": "Sentadilla multipower",
-            "imagen": "imagenes/img-4969-1797274919.jpg"
-        },
-        {
-            "nombre": "Prensa",
-            "imagen": "imagenes/img-4970-1797274987.jpg"
-        },
-        {
-            "nombre": "Gemelos",
-            "imagen": "imagenes/img-4971-1797275187.jpg"
-        },
-        {
-            "nombre": "Extensión de cuádriceps en máquina",
-            "imagen": "imagenes/img-4972-1797275234.jpg"
-        },
-        {
-            "nombre": "Femoral tumbado",
-            "imagen": "imagenes/img-4973-1797275272.jpg"
-        },
-        {
-            "nombre": "Femoral de pie",
-            "imagen": "imagenes/img-4974-1797275347.jpg"
-        },
-        {
-            "nombre": "Hip thrust",
-            "imagen": "imagenes/img-4975-1797275514.jpg"
-        },
-        {
-            "nombre": "Sentadilla sumo",
-            "imagen": "imagenes/img-4976-1797275549.jpg"
-        },
-        {
-            "nombre": "Sentadilla goblet",
-            "imagen": "imagenes/img-4977-1797275596.jpg"
-        },
-        {
-            "nombre": "Sentadilla sissy",
-            "imagen": "imagenes/img-4978-1797275655.jpg"
-        },
-        {
-            "nombre": "Sissy isométrica en pared",
-            "imagen": "imagenes/img-4979-1797275715.jpg"
-        },
-        {
-            "nombre": "Sentadilla hack",
-            "imagen": "imagenes/img-4980-1797275748.jpg"
-        },
-        {
-            "nombre": "Patada de glúteo",
-            "imagen": "imagenes/img-4981-1797275794.jpg"
-        },
-        {
-            "nombre": "Zancadas",
-            "imagen": "imagenes/img-4982-1797275944.jpg"
-        },
-        {
-            "nombre": "Subidas al banco",
-            "imagen": "imagenes/img-4983-1797276002.jpg"
-        },
         {
             "nombre": "Abductores",
             "imagen": "imagenes/img-4984-1797276123.jpg"
@@ -291,6 +231,66 @@
         {
             "nombre": "Aductores",
             "imagen": "imagenes/img-4985-1797276142.jpg"
+        },
+        {
+            "nombre": "Extensión de cuádriceps en máquina",
+            "imagen": "imagenes/img-4972-1797275234.jpg"
+        },
+        {
+            "nombre": "Femoral de pie",
+            "imagen": "imagenes/img-4974-1797275347.jpg"
+        },
+        {
+            "nombre": "Femoral tumbado",
+            "imagen": "imagenes/img-4973-1797275272.jpg"
+        },
+        {
+            "nombre": "Gemelos",
+            "imagen": "imagenes/img-4971-1797275187.jpg"
+        },
+        {
+            "nombre": "Hip thrust",
+            "imagen": "imagenes/img-4975-1797275514.jpg"
+        },
+        {
+            "nombre": "Patada de glúteo",
+            "imagen": "imagenes/img-4981-1797275794.jpg"
+        },
+        {
+            "nombre": "Prensa",
+            "imagen": "imagenes/img-4970-1797274987.jpg"
+        },
+        {
+            "nombre": "Sentadilla goblet",
+            "imagen": "imagenes/img-4977-1797275596.jpg"
+        },
+        {
+            "nombre": "Sentadilla hack",
+            "imagen": "imagenes/img-4980-1797275748.jpg"
+        },
+        {
+            "nombre": "Sentadilla multipower",
+            "imagen": "imagenes/img-4969-1797274919.jpg"
+        },
+        {
+            "nombre": "Sentadilla sissy",
+            "imagen": "imagenes/img-4978-1797275655.jpg"
+        },
+        {
+            "nombre": "Sentadilla sumo",
+            "imagen": "imagenes/img-4976-1797275549.jpg"
+        },
+        {
+            "nombre": "Sissy isométrica en pared",
+            "imagen": "imagenes/img-4979-1797275715.jpg"
+        },
+        {
+            "nombre": "Subidas al banco",
+            "imagen": "imagenes/img-4983-1797276002.jpg"
+        },
+        {
+            "nombre": "Zancadas",
+            "imagen": "imagenes/img-4982-1797275944.jpg"
         }
     ]
 }
