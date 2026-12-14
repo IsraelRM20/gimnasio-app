@@ -187,6 +187,7 @@ REGLAS_TIPO = [
     ("martillo", r"martillo"),
     ("extension_cabeza", r"katana|tras nuca|sobre la cabeza|por encima"),
     ("frances", r"frances"),
+    ("patada_gluteo", r"patada de gluteo"),
     ("patada", r"patada"),
     ("predicador", r"predicador|scott|concentrado|curl en maquina"),
     ("estiramiento", r"bayesian|banco inclinado"),
@@ -199,11 +200,14 @@ REGLAS_TIPO = [
     ("curl", r"curl|barra z"),
     ("extension", r"extension"),
     ("elevacion", r"elevacion|pajaro|vuelos"),
-    ("sentadilla", r"sentadilla|hack|goblet"),
+    ("sentadilla", r"sentadilla|hack|goblet|sissy"),
     ("prensa", r"prensa"),
     ("zancada", r"zancada|bulgara|desplante"),
     ("peso_muerto", r"peso muerto|buenos dias"),
-    ("cadera", r"hip thrust|puente|patada de gluteo"),
+    ("cadera", r"hip thrust|puente"),
+    ("abductor", r"abductor|gluteo medio"),
+    ("aductor", r"aductor|adductor"),
+    ("subida", r"subida|step"),
     ("femoral", r"femoral|isquio"),
     ("gemelo", r"gemelo|talon|soleo"),
     ("abdominal", r"crunch|abdominal|plancha|encogimiento|rueda"),
@@ -238,6 +242,24 @@ def clasificar_ejercicio(nombre):
         variante = "inclinado"
     elif re.search(r"declinad", t):
         variante = "declinado"
+    elif re.search(r"sumo|zumo", t):
+        variante = "sumo"
+    elif re.search(r"goblet|globet", t):
+        variante = "goblet"
+    elif re.search(r"sissy|sisi", t):
+        variante = "sissy"
+    elif re.search(r"hack|jaca", t):
+        variante = "hack"
+    elif re.search(r"estatic", t):
+        variante = "estatica"
+    elif re.search(r"hacia atras", t):
+        variante = "atras"
+    elif re.search(r"hacia delante", t):
+        variante = "delante"
+    elif re.search(r"tumbado", t):
+        variante = "tumbado"
+    elif re.search(r"de pie", t):
+        variante = "de pie"
     elif tipo == "jalon":
         variante = next((v for v in ("supino", "cerrado", "abierto", "unilateral", "cuerda", "dominada", "traccion")
                          if v in t), equipo or "base")
@@ -246,18 +268,15 @@ def clasificar_ejercicio(nombre):
     return tipo, variante, equipo
 
 
-def _penalizacion(ej, elegidos, tam):
-    """Cuanto más se parezca `ej` a lo ya elegido, más puntos (peor). Un poco de azar para que cambie cada vez.
-    `tam` dice cuántos ejercicios hay de cada tipo: los tipos con un solo ejercicio (p. ej. flexiones)
-    llevan un pequeño castigo para que no salgan siempre solo por ser "distintos"."""
+def _penalizacion(ej, elegidos):
+    """Dentro de un mismo tipo de ejercicio: cuanto más se parezca `ej` a lo ya elegido, peor.
+    Un poco de azar para que la rutina cambie cada vez."""
     tipo, variante, equipo = clasificar_ejercicio(ej["nombre"])
-    p = random.random() * 1.5 + {1: 2.4, 2: 1.2}.get(tam.get(tipo, 3), 0)
+    p = random.random() * 1.5
     for otro in elegidos:
         t2, v2, e2 = clasificar_ejercicio(otro["nombre"])
         if t2 == tipo and v2 == variante:
             p += 10      # mismo movimiento y mismo ángulo: lo que queremos evitar
-        elif t2 == tipo:
-            p += 2       # mismo movimiento con otro ángulo: vale, pero mejor variar
         if e2 == equipo and equipo:
             p += 0.7     # mismo material
     return p
@@ -270,16 +289,30 @@ def choca_con(ej, otros):
 
 
 def elegir_variado(candidatos, n, ya=()):
-    """Elige n ejercicios distintos entre sí. `ya` son los que ya están en la rutina."""
+    """Elige n ejercicios distintos entre sí. `ya` son los que ya están en la rutina.
+    Primero se elige el tipo de ejercicio (press, apertura, jalón…): los tipos con más ejercicios salen
+    más, pero todos tienen opciones y un tipo ya elegido pierde peso. Después se elige el ejercicio
+    concreto, evitando repetir movimiento y ángulo."""
     elegidos = list(ya)
     restantes = list(candidatos)
     tam = {}
-    for e in list(candidatos) + elegidos:
+    for e in restantes + elegidos:
         t = clasificar_ejercicio(e["nombre"])[0]
         tam[t] = tam.get(t, 0) + 1
     nuevos = []
     while restantes and len(nuevos) < n:
-        mejor = min(restantes, key=lambda e: _penalizacion(e, elegidos, tam))
+        libres = [e for e in restantes if not choca_con(e, elegidos)] or restantes
+        grupos = {}
+        for e in libres:
+            grupos.setdefault(clasificar_ejercicio(e["nombre"])[0], []).append(e)
+        usados = {}
+        for e in elegidos:
+            t = clasificar_ejercicio(e["nombre"])[0]
+            usados[t] = usados.get(t, 0) + 1
+        tipos = list(grupos)
+        pesos = [tam[t] / (1 + usados.get(t, 0)) for t in tipos]
+        tipo = random.choices(tipos, weights=pesos)[0]
+        mejor = min(grupos[tipo], key=lambda e: _penalizacion(e, elegidos))
         restantes.remove(mejor)
         elegidos.append(mejor)
         nuevos.append(mejor)
