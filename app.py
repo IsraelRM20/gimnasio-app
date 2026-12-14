@@ -83,24 +83,36 @@ def leer_bd_local():
         return {}
 
 
+def ordenar_bd(bd):
+    """Ordena los ejercicios de cada músculo por nombre (sin tener en cuenta tildes ni mayúsculas)."""
+    for lista in bd.values():
+        if isinstance(lista, list):
+            lista.sort(key=lambda e: "".join(
+                c for c in unicodedata.normalize("NFD", e.get("nombre", "").lower())
+                if unicodedata.category(c) != "Mn"))
+    return bd
+
+
 def cargar_bd(forzar=False):
     """Devuelve (bd, ok). ok=False si no se pudo leer la versión real guardada en GitHub."""
     cache = st.session_state.get("bd_cache")
     if cache and not forzar and time.time() - cache["t"] < 60:
         return cache["bd"], cache["ok"]
     if not GITHUB_TOKEN:
-        return leer_bd_local(), False
+        return ordenar_bd(leer_bd_local()), False
     datos_gh = github_api(ARCHIVO_BD, "GET")
     if datos_gh and "content" in datos_gh:
         bd = json.loads(base64.b64decode(datos_gh["content"]).decode("utf-8"))
         ok = True
     else:
         bd, ok = leer_bd_local(), False
+    ordenar_bd(bd)
     st.session_state["bd_cache"] = {"bd": bd, "ok": ok, "t": time.time()}
     return bd, ok
 
 
 def guardar_bd(bd, mensaje="Actualizar biblioteca.json desde la web"):
+    ordenar_bd(bd)
     contenido_str = json.dumps(bd, indent=4, ensure_ascii=False)
     if subir_archivo_github(ARCHIVO_BD, contenido_str.encode("utf-8"), mensaje):
         st.session_state["bd_cache"] = {"bd": bd, "ok": True, "t": time.time()}
