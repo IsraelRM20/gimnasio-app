@@ -84,12 +84,16 @@ def leer_bd_local():
 
 
 def ordenar_bd(bd):
-    """Ordena los ejercicios de cada músculo por nombre (sin tener en cuenta tildes ni mayúsculas)."""
+    """Ordena por nombre los músculos y los ejercicios de cada músculo (sin tener en cuenta tildes ni mayúsculas)."""
+    def clave(texto):
+        return "".join(c for c in unicodedata.normalize("NFD", str(texto).lower()) if unicodedata.category(c) != "Mn")
+
     for lista in bd.values():
         if isinstance(lista, list):
-            lista.sort(key=lambda e: "".join(
-                c for c in unicodedata.normalize("NFD", e.get("nombre", "").lower())
-                if unicodedata.category(c) != "Mn"))
+            lista.sort(key=lambda e: clave(e.get("nombre", "")))
+    ordenados = sorted(bd.items(), key=lambda par: clave(par[0]))
+    bd.clear()
+    bd.update(ordenados)
     return bd
 
 
