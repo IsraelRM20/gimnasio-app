@@ -2,365 +2,541 @@
     "Bíceps": [
         {
             "nombre": "Barra Z",
-            "imagen": "imagenes/04471301-ez-barbell-curl-upper-arms-720-1797377586.gif"
+            "imagen": "imagenes/04471301-ez-barbell-curl-upper-arms-720-1797377586.gif",
+            "sirve": "Trabaja el bíceps con una barra que cuida las muñecas.",
+            "como": "De pie, agarra la barra Z con las palmas hacia arriba. Sube la barra doblando los codos, sin moverlos del costado, y baja despacio."
         },
         {
             "nombre": "Concentrado en banco scott",
-            "imagen": "imagenes/16271301-ez-barbell-close-grip-preacher--1797377606.gif"
+            "imagen": "imagenes/16271301-ez-barbell-close-grip-preacher--1797377606.gif",
+            "sirve": "Aísla el bíceps y evita que ayudes con el cuerpo.",
+            "como": "Sentado, apoya la parte de atrás de los brazos en el banco Scott. Sube la barra sin despegar los brazos y baja despacio sin estirar del todo."
         },
         {
             "nombre": "Curl barra polea",
-            "imagen": "imagenes/08681301-cable-curl-m-upper-arms-720-1797377642.gif"
+            "imagen": "imagenes/08681301-cable-curl-m-upper-arms-720-1797377642.gif",
+            "sirve": "Trabaja el bíceps con tensión constante gracias a la polea.",
+            "como": "De pie frente a la polea baja, agarra la barra con las palmas hacia arriba. Sube doblando los codos, pegados al cuerpo, y baja despacio."
         },
         {
             "nombre": "Curl bayesian polea",
-            "imagen": "imagenes/c19b2113ba1e7831556d29b5a1fd6e12-1797377662.gif"
+            "imagen": "imagenes/c19b2113ba1e7831556d29b5a1fd6e12-1797377662.gif",
+            "sirve": "Trabaja el bíceps con el brazo estirado hacia atrás, donde más se estira el músculo.",
+            "como": "De espaldas a la polea baja, con el brazo hacia atrás, agarra la maneta. Flexiona el codo llevando la mano al hombro y baja despacio."
         },
         {
             "nombre": "Curl con kettlebell",
-            "imagen": "imagenes/heygen-video-original-1797377711.gif"
+            "imagen": "imagenes/heygen-video-original-1797377711.gif",
+            "sirve": "Trabaja el bíceps y el antebrazo con un agarre distinto.",
+            "como": "De pie, sujeta la kettlebell con las dos manos por los lados del asa. Súbela doblando los codos, sin balancear el cuerpo, y baja controlado."
         },
         {
             "nombre": "Curl cuerda en polea",
-            "imagen": "imagenes/01651301-cable-hammer-curl-with-rope-m-f-1797377728.gif"
+            "imagen": "imagenes/01651301-cable-hammer-curl-with-rope-m-f-1797377728.gif",
+            "sirve": "Trabaja el bíceps y el braquial con tensión constante.",
+            "como": "De pie frente a la polea baja, agarra la cuerda con las palmas enfrentadas. Sube doblando los codos, pegados al cuerpo, y baja despacio."
         },
         {
             "nombre": "Curl en máquina",
-            "imagen": "imagenes/16141301-lever-preacher-curl-version-2-u-1797377744.gif"
+            "imagen": "imagenes/16141301-lever-preacher-curl-version-2-u-1797377744.gif",
+            "sirve": "Trabaja el bíceps de forma guiada, ideal para llegar al fallo con seguridad.",
+            "como": "Sentado, apoya los brazos en el pad y agarra las asas. Flexiona los codos y baja despacio sin soltar el peso de golpe."
         },
         {
             "nombre": "Curl mancuernas",
-            "imagen": "imagenes/06955c2f6293743d197955547c2bf0b6-1797377761.gif"
+            "imagen": "imagenes/06955c2f6293743d197955547c2bf0b6-1797377761.gif",
+            "sirve": "Trabaja el bíceps, es el curl básico.",
+            "como": "De pie, con una mancuerna en cada mano y las palmas hacia delante. Sube doblando los codos, sin balancear el cuerpo, y baja despacio."
         },
         {
             "nombre": "Curl polea alta",
-            "imagen": "imagenes/wduqy2u-1797377779.gif"
+            "imagen": "imagenes/wduqy2u-1797377779.gif",
+            "sirve": "Trabaja el bíceps, sobre todo en la contracción final.",
+            "como": "Entre dos poleas altas, con los brazos abiertos a la altura de los hombros. Dobla los codos llevando las manos hacia la cabeza y vuelve despacio."
         },
         {
             "nombre": "Curl simultáneo en banco inclinado",
-            "imagen": "imagenes/inc-db-curl-1797377797.gif"
+            "imagen": "imagenes/inc-db-curl-1797377797.gif",
+            "sirve": "Trabaja el bíceps con el brazo detrás del cuerpo, donde más se estira.",
+            "como": "Sentado en banco inclinado, con las mancuernas colgando. Sube las dos a la vez doblando los codos, sin adelantarlos, y baja despacio."
         },
         {
             "nombre": "Martillo",
-            "imagen": "imagenes/02981301-dumbbell-cross-body-hammer-curl-1797377813.gif"
+            "imagen": "imagenes/02981301-dumbbell-cross-body-hammer-curl-1797377813.gif",
+            "sirve": "Trabaja el braquial y el antebrazo, y da grosor al brazo.",
+            "como": "De pie, con las mancuernas y las palmas enfrentadas. Sube doblando los codos, sin girar las muñecas, y baja despacio."
         }
     ],
     "Espalda": [
         {
             "nombre": "Dominadas",
-            "imagen": "imagenes/450-1000-1797163144.jpg"
+            "imagen": "imagenes/450-1000-1797163144.jpg",
+            "sirve": "Trabaja el dorsal ancho, da anchura a la espalda, y también el bíceps.",
+            "como": "Agarra la barra con las manos algo más abiertas que los hombros. Sube hasta pasar la barbilla, llevando el pecho hacia la barra, y baja controlado."
         },
         {
             "nombre": "Jalón abierto",
-            "imagen": "imagenes/ilustraci-n-anat-mica-del-jal-n-dorsal-1797161578.jpg"
+            "imagen": "imagenes/ilustraci-n-anat-mica-del-jal-n-dorsal-1797161578.jpg",
+            "sirve": "Trabaja el dorsal ancho y da anchura a la espalda.",
+            "como": "Sentado, agarra la barra ancha con las palmas hacia delante. Tira hacia la parte alta del pecho llevando los codos abajo y atrás, y vuelve despacio."
         },
         {
             "nombre": "Jalón cerrado",
-            "imagen": "imagenes/450-1000-1797161666.jpg"
+            "imagen": "imagenes/450-1000-1797161666.jpg",
+            "sirve": "Trabaja la parte baja del dorsal y el bíceps.",
+            "como": "Sentado, agarra el asa cerrada con las manos juntas. Tira hacia el pecho pegando los codos al cuerpo, y vuelve despacio."
         },
         {
             "nombre": "Jalón con cuerdas en polea",
-            "imagen": "imagenes/gemini-generated-image-kmd9plkmd9plkmd9-1797162216.jpg"
+            "imagen": "imagenes/gemini-generated-image-kmd9plkmd9plkmd9-1797162216.jpg",
+            "sirve": "Trabaja el dorsal con un recorrido más amplio.",
+            "como": "Sentado, agarra la cuerda con las palmas enfrentadas. Tira hacia la cara o el pecho abriendo los extremos, y vuelve despacio."
         },
         {
             "nombre": "Jalón en máquina",
-            "imagen": "imagenes/450-1000-1797161735.jpg"
+            "imagen": "imagenes/450-1000-1797161735.jpg",
+            "sirve": "Trabaja el dorsal de forma guiada, con menos esfuerzo para equilibrar.",
+            "como": "Sentado, agarra las asas de la máquina. Tira hacia abajo llevando los codos hacia las costillas, y vuelve despacio."
         },
         {
             "nombre": "Jalón supino polea",
-            "imagen": "imagenes/450-1000-1797161868.jpg"
+            "imagen": "imagenes/450-1000-1797161868.jpg",
+            "sirve": "Trabaja el dorsal y da más trabajo al bíceps.",
+            "como": "Sentado, agarra la barra con las palmas hacia ti y las manos a la anchura de los hombros. Tira hacia el pecho y vuelve despacio."
         },
         {
             "nombre": "Jalón unilateral",
-            "imagen": "imagenes/450-1000-1797162258.jpg"
+            "imagen": "imagenes/450-1000-1797162258.jpg",
+            "sirve": "Trabaja el dorsal de un lado cada vez y corrige descompensaciones.",
+            "como": "Con un solo brazo, agarra la maneta de la polea alta. Tira hacia el hombro llevando el codo hacia abajo y vuelve despacio. Repite con el otro brazo."
         },
         {
             "nombre": "Jalón unilateral en máquina",
-            "imagen": "imagenes/gemini-generated-image-ut9ev8ut9ev8ut9e-1797163854.jpg"
+            "imagen": "imagenes/gemini-generated-image-ut9ev8ut9ev8ut9e-1797163854.jpg",
+            "sirve": "Trabaja el dorsal de un lado cada vez, de forma guiada.",
+            "como": "Sentado en la máquina, agarra el asa con un brazo. Tira hacia abajo llevando el codo a la costilla y vuelve despacio. Repite con el otro brazo."
         },
         {
             "nombre": "Pullover",
-            "imagen": "imagenes/450-1000-1797161250.jpg"
+            "imagen": "imagenes/450-1000-1797161250.jpg",
+            "sirve": "Trabaja el dorsal y abre la caja torácica.",
+            "como": "Con los brazos casi estirados, lleva el peso desde detrás de la cabeza hasta delante del pecho en un arco amplio, y vuelve despacio."
         },
         {
             "nombre": "Remo en máquina",
-            "imagen": "imagenes/450-1000-1797162484.jpg"
+            "imagen": "imagenes/450-1000-1797162484.jpg",
+            "sirve": "Trabaja la espalda media (romboides y dorsal) de forma guiada.",
+            "como": "Sentado, con el pecho apoyado y los pies fijos. Tira de las asas llevando los codos hacia atrás, junta los omóplatos y vuelve despacio."
         },
         {
             "nombre": "Remo gironda",
-            "imagen": "imagenes/450-1000-1797162335.jpg"
+            "imagen": "imagenes/450-1000-1797162335.jpg",
+            "sirve": "Trabaja la espalda media y el dorsal, para dar grosor.",
+            "como": "Sentado frente a la polea baja, con la espalda recta. Tira del asa hacia el abdomen, junta los omóplatos y vuelve despacio sin encorvarte."
         },
         {
             "nombre": "Remo gironda barra larga",
-            "imagen": "imagenes/450-1000-1797162384.jpg"
+            "imagen": "imagenes/450-1000-1797162384.jpg",
+            "sirve": "Trabaja la espalda media y el dorsal con un agarre más ancho.",
+            "como": "Sentado frente a la polea baja, con la barra larga. Tira hacia el abdomen abriendo los codos, junta los omóplatos y vuelve despacio."
         },
         {
             "nombre": "Remo mancuernas",
-            "imagen": "imagenes/450-1000-1797162597.jpg"
+            "imagen": "imagenes/450-1000-1797162597.jpg",
+            "sirve": "Trabaja el dorsal y la espalda media, un lado cada vez.",
+            "como": "Apoya una mano y una rodilla en el banco, con la espalda recta. Tira de la mancuerna hacia la cadera con el codo pegado y baja despacio."
         },
         {
             "nombre": "Serrato con barra",
-            "imagen": "imagenes/gemini-generated-image-5xmh9t5xmh9t5xmh-1797163090.jpg"
+            "imagen": "imagenes/gemini-generated-image-5xmh9t5xmh9t5xmh-1797163090.jpg",
+            "sirve": "Trabaja el serrato anterior, el músculo junto a las costillas que estabiliza el omóplato.",
+            "como": "Con los brazos estirados al frente, empuja la barra hacia delante separando los omóplatos, sin doblar los codos, y vuelve despacio."
         },
         {
             "nombre": "Serrato con cuerda",
-            "imagen": "imagenes/450-1000-1797162927.jpg"
+            "imagen": "imagenes/450-1000-1797162927.jpg",
+            "sirve": "Trabaja el serrato anterior, el músculo junto a las costillas que estabiliza el omóplato.",
+            "como": "Agarra la cuerda con los brazos estirados al frente. Empuja hacia delante separando los omóplatos, sin doblar los codos, y vuelve despacio."
         },
         {
             "nombre": "Tracción en poleas altas de rodillas",
-            "imagen": "imagenes/450-1000-1797162863.jpg"
+            "imagen": "imagenes/450-1000-1797162863.jpg",
+            "sirve": "Trabaja el dorsal sin cargar la zona lumbar.",
+            "como": "De rodillas frente a la polea alta, agarra el asa. Tira hacia abajo llevando los codos hacia las costillas, con el pecho abierto, y vuelve despacio."
         }
     ],
     "Hombros": [
         {
             "nombre": "Encogimientos con mancuernas",
-            "imagen": "imagenes/captura-de-pantalla-2024-09-24-a-las-3-4-1797357651.jpg"
+            "imagen": "imagenes/captura-de-pantalla-2024-09-24-a-las-3-4-1797357651.jpg",
+            "sirve": "Trabaja el trapecio, la zona entre el cuello y los hombros.",
+            "como": "De pie, con una mancuerna en cada mano a los lados. Sube los hombros hacia las orejas, sin girar, aguanta un instante y baja despacio."
         },
         {
             "nombre": "Frontales con cuerda",
-            "imagen": "imagenes/captura-de-pantalla-15-12-2026-19150-www-1797357732.jpg"
+            "imagen": "imagenes/captura-de-pantalla-15-12-2026-19150-www-1797357732.jpg",
+            "sirve": "Trabaja la parte delantera del hombro.",
+            "como": "De pie, de espaldas a la polea baja, con la cuerda entre las piernas. Sube los brazos estirados al frente hasta la altura de los hombros y baja despacio."
         },
         {
             "nombre": "Frontales mancuernas",
-            "imagen": "imagenes/gemini-generated-image-7719ad10713e5597-1797376393.jpg"
+            "imagen": "imagenes/gemini-generated-image-7719ad10713e5597-1797376393.jpg",
+            "sirve": "Trabaja la parte delantera del hombro.",
+            "como": "De pie, con las mancuernas por delante de los muslos. Sube los brazos estirados al frente hasta la altura de los hombros y baja despacio."
         },
         {
             "nombre": "Frontales polea",
-            "imagen": "imagenes/gemini-generated-image-m1q9aqm1q9aqm1q9-1797358893.jpg"
+            "imagen": "imagenes/gemini-generated-image-m1q9aqm1q9aqm1q9-1797358893.jpg",
+            "sirve": "Trabaja la parte delantera del hombro con tensión constante.",
+            "como": "De pie, de espaldas a la polea baja, agarra la maneta. Sube el brazo estirado al frente hasta la altura del hombro y baja despacio."
         },
         {
             "nombre": "Frontales polea con barra",
-            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359094.jpg"
+            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359094.jpg",
+            "sirve": "Trabaja la parte delantera del hombro con tensión constante.",
+            "como": "De pie, de espaldas a la polea baja, agarra la barra corta. Sube los brazos estirados al frente hasta la altura de los hombros y baja despacio."
         },
         {
             "nombre": "Laterales con mancuernas",
-            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359137.jpg"
+            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359137.jpg",
+            "sirve": "Trabaja la parte lateral del hombro, la que da anchura.",
+            "como": "De pie, con las mancuernas a los lados. Sube los brazos hacia los lados hasta la altura de los hombros, con los codos algo flexionados, y baja despacio."
         },
         {
             "nombre": "Laterales en máquina",
-            "imagen": "imagenes/26891105-cable-one-arm-front-raise-femal-1797359277.jpg"
+            "imagen": "imagenes/26891105-cable-one-arm-front-raise-femal-1797359277.jpg",
+            "sirve": "Trabaja la parte lateral del hombro de forma guiada.",
+            "como": "Sentado, con los brazos bajo las almohadillas. Sube los codos hacia los lados hasta la altura de los hombros y baja despacio."
         },
         {
             "nombre": "Laterales polea",
-            "imagen": "imagenes/captura-de-pantalla-15-12-2026-19297-www-1797359364.jpg"
+            "imagen": "imagenes/captura-de-pantalla-15-12-2026-19297-www-1797359364.jpg",
+            "sirve": "Trabaja la parte lateral del hombro con tensión constante.",
+            "como": "De pie, de lado a la polea baja, agarra la maneta con la mano más lejana. Sube el brazo hacia el lado hasta el hombro y baja despacio."
         },
         {
             "nombre": "Pájaro",
-            "imagen": "imagenes/gemini-generated-image-cjp8qrcjp8qrcjp8-1797359806.jpg"
+            "imagen": "imagenes/gemini-generated-image-cjp8qrcjp8qrcjp8-1797359806.jpg",
+            "sirve": "Trabaja la parte trasera del hombro y mejora la postura.",
+            "como": "Sentado o inclinado hacia delante, con una mancuerna en cada mano. Abre los brazos hacia los lados con los codos algo flexionados y baja despacio."
         },
         {
             "nombre": "Posterior en máquina",
-            "imagen": "imagenes/gemini-generated-image-ls5csels5csels5c-1797359920.jpg"
+            "imagen": "imagenes/gemini-generated-image-ls5csels5csels5c-1797359920.jpg",
+            "sirve": "Trabaja la parte trasera del hombro de forma guiada.",
+            "como": "Sentado de cara a la máquina, con el pecho apoyado. Abre los brazos hacia atrás hasta alinearlos con los hombros y vuelve despacio."
         },
         {
             "nombre": "Press con mancuernas",
-            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797360020.jpg"
+            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797360020.jpg",
+            "sirve": "Trabaja el hombro en conjunto y el tríceps.",
+            "como": "Sentado con la espalda apoyada, con las mancuernas a la altura de las orejas. Empuja hacia arriba hasta estirar los brazos y baja despacio."
         },
         {
             "nombre": "Press en máquina",
-            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359970.jpg"
+            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797359970.jpg",
+            "sirve": "Trabaja el hombro en conjunto y el tríceps, de forma guiada.",
+            "como": "Sentado con la espalda apoyada, agarra las asas a la altura de los hombros. Empuja hacia arriba hasta estirar los brazos y baja despacio."
         },
         {
             "nombre": "Press multipower",
-            "imagen": "imagenes/26891105-cable-one-arm-front-raise-femal-1797360120.jpg"
+            "imagen": "imagenes/26891105-cable-one-arm-front-raise-femal-1797360120.jpg",
+            "sirve": "Trabaja el hombro en conjunto y el tríceps con la barra guiada.",
+            "como": "Sentado bajo la barra del multipower, con la espalda apoyada. Empuja hacia arriba hasta estirar los brazos y baja despacio hasta la altura de la barbilla."
         },
         {
             "nombre": "Pull face con cuerda",
-            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797360156.jpg"
+            "imagen": "imagenes/elevaci-n-frontal-con-mancuernas-1797360156.jpg",
+            "sirve": "Trabaja la parte trasera del hombro y la zona alta de la espalda.",
+            "como": "De pie frente a la polea alta, agarra la cuerda. Tira hacia la cara abriendo los codos a los lados, junta los omóplatos y vuelve despacio."
         },
         {
             "nombre": "Remo al mentón con cuerda",
-            "imagen": "imagenes/gemini-generated-image-ykber0ykber0ykbe-1797360246.jpg"
+            "imagen": "imagenes/gemini-generated-image-ykber0ykber0ykbe-1797360246.jpg",
+            "sirve": "Trabaja el hombro lateral y el trapecio.",
+            "como": "De pie frente a la polea baja, agarra la cuerda con las manos juntas. Sube hasta el mentón llevando los codos por encima de las manos y baja despacio."
         }
     ],
     "Pecho": [
         {
             "nombre": "Apertura inclinada con mancuernas",
-            "imagen": "imagenes/images-1797116426.jpg"
+            "imagen": "imagenes/images-1797116426.jpg",
+            "sirve": "Trabaja la parte alta del pecho, estirándolo.",
+            "como": "Tumbado en banco inclinado, con las mancuernas sobre el pecho. Abre los brazos con los codos algo flexionados, hasta notar el estiramiento, y súbelos juntando las manos."
         },
         {
             "nombre": "Apertura plana con mancuernas",
-            "imagen": "imagenes/images-1797116611.jpg"
+            "imagen": "imagenes/images-1797116611.jpg",
+            "sirve": "Trabaja el pecho medio, estirándolo.",
+            "como": "Tumbado en banco plano, con las mancuernas sobre el pecho. Abre los brazos con los codos algo flexionados, hasta notar el estiramiento, y súbelos juntando las manos."
         },
         {
             "nombre": "Apertura poleas en banco plano",
-            "imagen": "imagenes/b-1797192197.jpg"
+            "imagen": "imagenes/b-1797192197.jpg",
+            "sirve": "Trabaja el pecho con tensión constante, también arriba del recorrido.",
+            "como": "Tumbado en banco plano entre las poleas, con una maneta en cada mano. Abre los brazos con los codos algo flexionados y júntalos sobre el pecho."
         },
         {
             "nombre": "Apertura unilateral polea",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_93rzo893rzo893rz.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_93rzo893rzo893rz.jpg",
+            "sirve": "Trabaja el pecho de un lado cada vez.",
+            "como": "De pie, de lado a la polea, agarra la maneta con un brazo. Lleva el brazo hacia delante cruzando el pecho, con el codo algo flexionado, y vuelve despacio."
         },
         {
             "nombre": "Contractora",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn%20(1).jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn%20(1).jpg",
+            "sirve": "Trabaja el pecho, sobre todo al juntar los brazos.",
+            "como": "Sentado en la máquina con la espalda apoyada, agarra las asas. Junta los brazos delante del pecho, aprieta un instante y vuelve despacio."
         },
         {
             "nombre": "Crossover en polea",
-            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797115818.jpg"
+            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797115818.jpg",
+            "sirve": "Trabaja el pecho, sobre todo la zona inferior y media.",
+            "como": "De pie entre las poleas altas, con una maneta en cada mano y un pie adelantado. Lleva las manos hacia abajo y al frente, cruzándolas, y vuelve despacio."
         },
         {
             "nombre": "Crossover invertido con mancuernas",
-            "imagen": "imagenes/gemini-generated-image-88wqff88wqff88wq-1797117044.jpg"
+            "imagen": "imagenes/gemini-generated-image-88wqff88wqff88wq-1797117044.jpg",
+            "sirve": "Trabaja la parte alta del pecho.",
+            "como": "Con una mancuerna en cada mano, parte desde abajo con los brazos algo flexionados. Súbelas en arco hacia delante hasta juntarlas a la altura de la cara y baja despacio."
         },
         {
             "nombre": "Crossover invertido en polea",
-            "imagen": "imagenes/images-1797115974.jpg"
+            "imagen": "imagenes/images-1797115974.jpg",
+            "sirve": "Trabaja la parte alta del pecho.",
+            "como": "De pie entre las poleas bajas, con una maneta en cada mano y un pie adelantado. Sube las manos hacia delante y arriba, juntándolas, y vuelve despacio."
         },
         {
             "nombre": "Flexiones",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_kvu2e0kvu2e0kvu2.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_kvu2e0kvu2e0kvu2.jpg",
+            "sirve": "Trabaja el pecho, el tríceps y el hombro con tu propio peso.",
+            "como": "Con las manos algo más abiertas que los hombros y el cuerpo recto, baja el pecho al suelo doblando los codos y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Fondo máquina",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_3wkf7q3wkf7q3wkf.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_3wkf7q3wkf7q3wkf.jpg",
+            "sirve": "Trabaja la parte baja del pecho y el tríceps, de forma guiada.",
+            "como": "Sentado en la máquina, agarra las asas. Empuja hacia abajo estirando los brazos, con el pecho adelantado, y vuelve despacio."
         },
         {
             "nombre": "Press deep inclinado mancuernas",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_nvhv6xnvhv6xnvhv.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_nvhv6xnvhv6xnvhv.jpg",
+            "sirve": "Trabaja la parte alta del pecho con un recorrido más largo.",
+            "como": "Tumbado en banco inclinado, con las mancuernas a los lados del pecho. Empuja hacia arriba y baja despacio hasta notar el estiramiento."
         },
         {
             "nombre": "Press inclinado barra",
-            "imagen": "imagenes/images-1797116155.jpg"
+            "imagen": "imagenes/images-1797116155.jpg",
+            "sirve": "Trabaja la parte alta del pecho con más carga.",
+            "como": "Tumbado en banco inclinado, agarra la barra algo más abierta que los hombros. Bájala a la parte alta del pecho y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Press inclinado mancuernas",
-            "imagen": "imagenes/images-1797116704.jpg"
+            "imagen": "imagenes/images-1797116704.jpg",
+            "sirve": "Trabaja la parte alta del pecho.",
+            "como": "Tumbado en banco inclinado, con las mancuernas a los lados del pecho. Empuja hacia arriba juntándolas y baja despacio."
         },
         {
             "nombre": "Press inclinado máquina",
-            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797116247.jpg"
+            "imagen": "imagenes/12691205-cable-standing-up-straight-cros-1797116247.jpg",
+            "sirve": "Trabaja la parte alta del pecho de forma guiada.",
+            "como": "Sentado en la máquina con la espalda apoyada, agarra las asas. Empuja hacia delante y arriba hasta estirar los brazos y vuelve despacio."
         },
         {
             "nombre": "Press inclinado multipower",
-            "imagen": "imagenes/images-1797116341.jpg"
+            "imagen": "imagenes/images-1797116341.jpg",
+            "sirve": "Trabaja la parte alta del pecho con la barra guiada.",
+            "como": "Tumbado en banco inclinado bajo la barra del multipower. Bájala a la parte alta del pecho y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Press plano barra",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_1ncnyg1ncnyg1ncn.jpg",
+            "sirve": "Trabaja todo el pecho, el tríceps y el hombro; es la base para ganar fuerza.",
+            "como": "Tumbado en banco plano, agarra la barra algo más abierta que los hombros. Bájala al pecho y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Press plano mancuernas",
-            "imagen": "imagenes/images-1797116096.jpg"
+            "imagen": "imagenes/images-1797116096.jpg",
+            "sirve": "Trabaja todo el pecho con más recorrido que la barra.",
+            "como": "Tumbado en banco plano, con las mancuernas a los lados del pecho. Empuja hacia arriba juntándolas y baja despacio."
         },
         {
             "nombre": "Press plano máquina",
-            "imagen": "imagenes/images-1797117173.jpg"
+            "imagen": "imagenes/images-1797117173.jpg",
+            "sirve": "Trabaja todo el pecho de forma guiada.",
+            "como": "Sentado en la máquina con la espalda apoyada, agarra las asas. Empuja hacia delante hasta estirar los brazos y vuelve despacio."
         },
         {
             "nombre": "Press plano multipower",
-            "imagen": "imagenes/images-1797116295.jpg"
+            "imagen": "imagenes/images-1797116295.jpg",
+            "sirve": "Trabaja todo el pecho con la barra guiada.",
+            "como": "Tumbado en banco plano bajo la barra del multipower. Bájala al pecho y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Press unilateral polea",
-            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_fzd65ffzd65ffzd6.jpg"
+            "imagen": "https://raw.githubusercontent.com/IsraelRM20/gimnasio-app/refs/heads/main/imagenes/Gemini_Generated_Image_fzd65ffzd65ffzd6.jpg",
+            "sirve": "Trabaja el pecho de un lado cada vez y el equilibrio del tronco.",
+            "como": "De pie, de espaldas a la polea, agarra la maneta con un brazo. Empuja hacia delante hasta estirar el brazo, sin girar el cuerpo, y vuelve despacio."
         }
     ],
     "Piernas": [
         {
             "nombre": "Abductores",
-            "imagen": "imagenes/img-4984-1797276123.jpg"
+            "imagen": "imagenes/img-4984-1797276123.jpg",
+            "sirve": "Trabaja el glúteo medio y la parte externa de la cadera.",
+            "como": "Sentado en la máquina, con las piernas juntas. Abre las piernas hacia los lados y vuelve despacio sin soltar el peso de golpe."
         },
         {
             "nombre": "Aductores",
-            "imagen": "imagenes/img-4985-1797276142.jpg"
+            "imagen": "imagenes/img-4985-1797276142.jpg",
+            "sirve": "Trabaja la parte interna del muslo.",
+            "como": "Sentado en la máquina, con las piernas abiertas. Junta las piernas y vuelve despacio sin soltar el peso de golpe."
         },
         {
             "nombre": "Extensión de cuádriceps en máquina",
-            "imagen": "imagenes/img-4972-1797275234.jpg"
+            "imagen": "imagenes/img-4972-1797275234.jpg",
+            "sirve": "Trabaja el cuádriceps, la parte delantera del muslo.",
+            "como": "Sentado en la máquina, con la espalda apoyada. Estira las rodillas levantando las piernas, aprieta arriba un instante y baja despacio."
         },
         {
             "nombre": "Femoral de pie",
-            "imagen": "imagenes/img-4974-1797275347.jpg"
+            "imagen": "imagenes/img-4974-1797275347.jpg",
+            "sirve": "Trabaja el femoral, la parte trasera del muslo, de una pierna cada vez.",
+            "como": "De pie en la máquina, apoyado en el soporte. Dobla la rodilla llevando el talón hacia el glúteo y baja despacio. Repite con la otra pierna."
         },
         {
             "nombre": "Femoral tumbado",
-            "imagen": "imagenes/img-4973-1797275272.jpg"
+            "imagen": "imagenes/img-4973-1797275272.jpg",
+            "sirve": "Trabaja el femoral, la parte trasera del muslo.",
+            "como": "Tumbado boca abajo en la máquina. Dobla las rodillas llevando los talones hacia los glúteos y baja despacio."
         },
         {
             "nombre": "Gemelos",
-            "imagen": "imagenes/img-4971-1797275187.jpg"
+            "imagen": "imagenes/img-4971-1797275187.jpg",
+            "sirve": "Trabaja los gemelos, la pantorrilla.",
+            "como": "Con la punta de los pies sobre el borde, sube los talones todo lo que puedas, aprieta arriba un instante y baja despacio hasta estirar."
         },
         {
             "nombre": "Hip thrust",
-            "imagen": "imagenes/img-4975-1797275514.jpg"
+            "imagen": "imagenes/img-4975-1797275514.jpg",
+            "sirve": "Trabaja el glúteo, sobre todo al subir la cadera.",
+            "como": "Con la espalda alta apoyada en un banco y la barra sobre la cadera. Sube la cadera apretando el glúteo hasta alinear tronco y muslos, y baja despacio."
         },
         {
             "nombre": "Patada de glúteo",
-            "imagen": "imagenes/img-4981-1797275794.jpg"
+            "imagen": "imagenes/img-4981-1797275794.jpg",
+            "sirve": "Trabaja el glúteo de una pierna cada vez.",
+            "como": "Apoyado en la máquina o con la polea en el tobillo. Lleva la pierna hacia atrás, estirada, apretando el glúteo, sin arquear la espalda, y vuelve despacio."
         },
         {
             "nombre": "Peso muerto",
-            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797292501.jpg"
+            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797292501.jpg",
+            "sirve": "Trabaja glúteos, femorales y espalda baja.",
+            "como": "De pie, con la barra pegada a las piernas. Baja llevando la cadera hacia atrás, con la espalda recta y las rodillas algo flexionadas, y sube empujando la cadera hacia delante."
         },
         {
             "nombre": "Prensa",
-            "imagen": "imagenes/img-4970-1797274987.jpg"
+            "imagen": "imagenes/img-4970-1797274987.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos con la espalda apoyada.",
+            "como": "Sentado en la máquina, con los pies a la anchura de los hombros. Baja doblando las rodillas sin despegar la espalda y empuja hasta casi estirar."
         },
         {
             "nombre": "Sentadilla goblet",
-            "imagen": "imagenes/img-4977-1797275596.jpg"
+            "imagen": "imagenes/img-4977-1797275596.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos, y ayuda a mantener el torso erguido.",
+            "como": "De pie, con una mancuerna o kettlebell pegada al pecho. Baja doblando las rodillas con la espalda recta y sube empujando el suelo."
         },
         {
             "nombre": "Sentadilla hack",
-            "imagen": "imagenes/img-4980-1797275748.jpg"
+            "imagen": "imagenes/img-4980-1797275748.jpg",
+            "sirve": "Trabaja el cuádriceps y el glúteo con la espalda apoyada.",
+            "como": "Apoya la espalda en la máquina, con los pies a la anchura de los hombros. Baja doblando las rodillas y sube empujando con los talones."
         },
         {
             "nombre": "Sentadilla multipower",
-            "imagen": "imagenes/img-4969-1797274919.jpg"
+            "imagen": "imagenes/img-4969-1797274919.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos con la barra guiada.",
+            "como": "Colócate bajo la barra del multipower, con los pies algo adelantados. Baja doblando las rodillas y sube empujando el suelo."
         },
         {
             "nombre": "Sentadilla sissy",
-            "imagen": "imagenes/img-4978-1797275655.jpg"
+            "imagen": "imagenes/img-4978-1797275655.jpg",
+            "sirve": "Trabaja el cuádriceps, sobre todo la parte cercana a la rodilla.",
+            "como": "De pie, sujeto a un apoyo y con los talones elevados. Inclínate hacia atrás doblando las rodillas hacia delante y sube con control."
         },
         {
             "nombre": "Sentadilla sumo",
-            "imagen": "imagenes/img-4976-1797275549.jpg"
+            "imagen": "imagenes/img-4976-1797275549.jpg",
+            "sirve": "Trabaja la parte interna del muslo y el glúteo.",
+            "como": "Con los pies muy abiertos y las puntas hacia fuera, baja con la espalda recta abriendo las rodillas en la misma dirección que los pies, y sube empujando el suelo."
         },
         {
             "nombre": "Sentadilla V-Squat",
-            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797293845.jpg"
+            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797293845.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos con la espalda apoyada.",
+            "como": "Coloca los hombros bajo las almohadillas, con los pies en la plataforma. Baja doblando las rodillas y sube empujando con los talones."
         },
         {
             "nombre": "Sissy isométrica en pared",
-            "imagen": "imagenes/img-4979-1797275715.jpg"
+            "imagen": "imagenes/img-4979-1797275715.jpg",
+            "sirve": "Trabaja el cuádriceps aguantando la posición.",
+            "como": "Con la espalda apoyada en la pared y los talones elevados, baja hasta que las rodillas queden adelantadas y aguanta el tiempo marcado."
         },
         {
             "nombre": "Subidas al banco",
-            "imagen": "imagenes/img-4983-1797276002.jpg"
+            "imagen": "imagenes/img-4983-1797276002.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos, una pierna cada vez.",
+            "como": "De pie frente a un banco, sube con un pie hasta quedar encima y baja despacio. Repite con la otra pierna."
         },
         {
             "nombre": "Zancadas",
-            "imagen": "imagenes/img-4982-1797275944.jpg"
+            "imagen": "imagenes/img-4982-1797275944.jpg",
+            "sirve": "Trabaja cuádriceps y glúteos, una pierna cada vez.",
+            "como": "Da un paso largo y baja doblando las dos rodillas, con el torso recto. Empuja con el pie de delante para volver y cambia de pierna."
         }
     ],
     "Tríceps": [
         {
             "nombre": "Extensión barra corta polea",
-            "imagen": "imagenes/images-1797166234.jpg"
+            "imagen": "imagenes/images-1797166234.jpg",
+            "sirve": "Trabaja el tríceps con tensión constante.",
+            "como": "De pie frente a la polea alta, agarra la barra corta con los codos pegados al cuerpo. Empuja hacia abajo estirando los brazos y vuelve despacio."
         },
         {
             "nombre": "Extensión katana",
-            "imagen": "imagenes/captura-de-pantalla-13-12-2026-135450-ww-1797166507.jpg"
+            "imagen": "imagenes/captura-de-pantalla-13-12-2026-135450-ww-1797166507.jpg",
+            "sirve": "Trabaja el tríceps, sobre todo la cabeza larga, con el brazo por encima de la cabeza.",
+            "como": "De espaldas a la polea baja, con la maneta en una mano por detrás de la cabeza. Estira el brazo hacia arriba y vuelve despacio. Repite con el otro brazo."
         },
         {
             "nombre": "Extensión polea a un brazo",
-            "imagen": "imagenes/images-1797166632.jpg"
+            "imagen": "imagenes/images-1797166632.jpg",
+            "sirve": "Trabaja el tríceps de un brazo cada vez.",
+            "como": "De pie frente a la polea alta, agarra la maneta con el codo pegado al cuerpo. Estira el brazo hacia abajo y vuelve despacio. Repite con el otro brazo."
         },
         {
             "nombre": "Extensión tras nuca",
-            "imagen": "imagenes/images-1797166555.jpg"
+            "imagen": "imagenes/images-1797166555.jpg",
+            "sirve": "Trabaja el tríceps, sobre todo la cabeza larga.",
+            "como": "Con el peso detrás de la cabeza y los codos apuntando hacia arriba. Estira los brazos hacia el techo sin abrir los codos y baja despacio."
         },
         {
             "nombre": "Fondo en banco",
-            "imagen": "imagenes/images-1797166667.jpg"
+            "imagen": "imagenes/images-1797166667.jpg",
+            "sirve": "Trabaja el tríceps con tu propio peso.",
+            "como": "Con las manos en el borde de un banco y las piernas estiradas. Baja doblando los codos hacia atrás y empuja hasta estirar los brazos."
         },
         {
             "nombre": "Patada en polea",
-            "imagen": "imagenes/images-1797166404.jpg"
+            "imagen": "imagenes/images-1797166404.jpg",
+            "sirve": "Trabaja el tríceps, sobre todo al estirar el brazo del todo.",
+            "como": "Inclinado hacia delante, con el codo pegado al cuerpo. Estira el brazo hacia atrás con la maneta de la polea baja y vuelve despacio."
         },
         {
             "nombre": "Press francés mancuernas",
-            "imagen": "imagenes/images-1797166299.jpg"
+            "imagen": "imagenes/images-1797166299.jpg",
+            "sirve": "Trabaja el tríceps, sobre todo la cabeza larga.",
+            "como": "Tumbado en un banco, con las mancuernas sobre el pecho. Dobla solo los codos bajándolas hacia la frente y estira los brazos para subir."
         }
     ]
 }
