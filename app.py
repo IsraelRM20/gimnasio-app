@@ -226,6 +226,21 @@ def aviso(tipo, texto):
     st.session_state["aviso"] = (tipo, texto)
 
 
+def mostrar_info(ej):
+    """Botón ℹ️ con una explicación breve: para qué sirve el ejercicio y cómo se hace."""
+    sirve = (ej.get("sirve") or "").strip()
+    como = (ej.get("como") or "").strip()
+    if not (sirve or como):
+        return
+    with st.popover("ℹ️ Información"):
+        if sirve:
+            st.markdown("**Para qué sirve**")
+            st.write(sirve)
+        if como:
+            st.markdown("**Cómo se hace**")
+            st.write(como)
+
+
 def obtener_url_imagen(ruta_img):
     if not ruta_img:
         return None
@@ -632,6 +647,7 @@ with tab_ver:
                     url = obtener_url_imagen(ej.get("imagen", ""))
                     if url:
                         st.image(url, width=ANCHO_FOTO)
+                    mostrar_info(ej)
         if busqueda and encontrados == 0:
             st.info("No se ha encontrado ningún ejercicio con ese nombre.")
 
@@ -684,6 +700,7 @@ with tab_rutina:
                     url = obtener_url_imagen(ej.get("imagen", ""))
                     if url:
                         st.image(url, width=ANCHO_FOTO)
+                    mostrar_info(ej)
                     en_rutina = {e["nombre"] for e in ejercicios_rutina}
                     hay_otros = any(e["nombre"] not in en_rutina for e in pool)
                     st.button(
@@ -737,6 +754,8 @@ with tab_admin:
                 with st.form("form_anadir", clear_on_submit=True):
                     nombre = st.text_input("Nombre del ejercicio")
                     imagen_subida = st.file_uploader("Imagen o GIF del ejercicio", type=["png", "jpg", "jpeg", "webp", "gif"])
+                    info_sirve = st.text_area("ℹ️ Para qué sirve (opcional)", height=80).strip()
+                    info_como = st.text_area("ℹ️ Cómo se hace (opcional)", height=100).strip()
                     enviar = st.form_submit_button("Guardar ejercicio")
 
                 if enviar:
@@ -752,7 +771,12 @@ with tab_admin:
                         if ruta_img is None:
                             st.error("No se pudo subir la imagen a GitHub. No se ha guardado nada.")
                         else:
-                            bd.setdefault(musculo, []).append({"nombre": nombre, "imagen": ruta_img})
+                            nuevo = {"nombre": nombre, "imagen": ruta_img}
+                            if info_sirve:
+                                nuevo["sirve"] = info_sirve
+                            if info_como:
+                                nuevo["como"] = info_como
+                            bd.setdefault(musculo, []).append(nuevo)
                             if guardar_bd(bd, f"Añadir ejercicio: {nombre}"):
                                 aviso("success", f"✅ '{nombre}' guardado permanentemente en GitHub.")
                                 st.rerun()
@@ -777,6 +801,12 @@ with tab_admin:
                     nueva_img = st.file_uploader(
                         "Cambiar imagen o GIF (opcional)", type=["png", "jpg", "jpeg", "webp", "gif"], key=f"i_{clave}"
                     )
+                    nuevo_sirve = st.text_area(
+                        "ℹ️ Para qué sirve", value=ej_actual.get("sirve", ""), height=80, key=f"s_{clave}"
+                    ).strip()
+                    nuevo_como = st.text_area(
+                        "ℹ️ Cómo se hace", value=ej_actual.get("como", ""), height=100, key=f"c_{clave}"
+                    ).strip()
 
                     if st.button("Guardar cambios"):
                         mismo_grupo = nuevo_musculo == musculo_ed
@@ -792,7 +822,12 @@ with tab_admin:
                             if ruta_img is None:
                                 st.error("No se pudo subir la imagen a GitHub. No se ha guardado nada.")
                             else:
-                                item = {"nombre": nuevo_nombre, "imagen": ruta_img}
+                                item = {**ej_actual, "nombre": nuevo_nombre, "imagen": ruta_img}
+                                for campo, valor in (("sirve", nuevo_sirve), ("como", nuevo_como)):
+                                    if valor:
+                                        item[campo] = valor
+                                    else:
+                                        item.pop(campo, None)
                                 if mismo_grupo:
                                     bd[musculo_ed][idx_ed] = item
                                 else:
