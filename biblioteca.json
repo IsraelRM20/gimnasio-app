@@ -111,6 +111,64 @@
             "imagen": "imagenes/450-1000-1797162863.jpg"
         }
     ],
+    "Hombros": [
+        {
+            "nombre": "Encogimientos con mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Frontales con cuerda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Frontales mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Frontales polea barra corta",
+            "imagen": ""
+        },
+        {
+            "nombre": "Laterales con mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Laterales en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Laterales polea",
+            "imagen": ""
+        },
+        {
+            "nombre": "Pájaro",
+            "imagen": ""
+        },
+        {
+            "nombre": "Posterior en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press en máquina",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press mancuernas",
+            "imagen": ""
+        },
+        {
+            "nombre": "Press multipower",
+            "imagen": ""
+        },
+        {
+            "nombre": "Pull face con cuerda",
+            "imagen": ""
+        },
+        {
+            "nombre": "Remo al mentón con cuerda",
+            "imagen": ""
+        }
+    ],
     "Pecho": [
         {
             "nombre": "Apertura inclinada con mancuernas",
