@@ -243,10 +243,6 @@
             "imagen": "imagenes/img-4980-1797275748.jpg"
         },
         {
-            "nombre": "Sentadilla máquina V-Squat",
-            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797293740.jpg"
-        },
-        {
             "nombre": "Sentadilla multipower",
             "imagen": "imagenes/img-4969-1797274919.jpg"
         },
@@ -257,6 +253,10 @@
         {
             "nombre": "Sentadilla sumo",
             "imagen": "imagenes/img-4976-1797275549.jpg"
+        },
+        {
+            "nombre": "Sentadilla V-Squat",
+            "imagen": "imagenes/peso-muerto-rumano-con-barra-1797293845.jpg"
         },
         {
             "nombre": "Sissy isométrica en pared",
