@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import streamlit as st
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageSequence
 
 ARCHIVO_BD = "biblioteca.json"
 ANCHO_FOTO = 320  # ancho (px) de las fotos de los ejercicios en las listas
@@ -142,8 +142,50 @@ def imagen_en_uso(bd, ruta):
     return any(e.get("imagen") == ruta for ejs in bd.values() for e in ejs)
 
 
+TAM_GIF_SIN_TOCAR = 4 * 1024 * 1024   # un GIF de hasta 4 MB se sube tal cual
+TAM_GIF_MAX = 8 * 1024 * 1024         # si tras reducirlo sigue pasando de 8 MB, se rechaza
+
+
+def reducir_gif(img, ancho_max, saltar=1):
+    """Devuelve los bytes de un GIF animado más pequeño (menos ancho y, si hace falta, menos fotogramas)."""
+    cuadros, duraciones = [], []
+    for i, cuadro in enumerate(ImageSequence.Iterator(img)):
+        dur = cuadro.info.get("duration", 80)
+        if i % saltar:
+            duraciones[-1] += dur          # el fotograma saltado alarga al anterior para no cambiar la velocidad
+            continue
+        c = cuadro.convert("RGB")
+        if c.width > ancho_max:
+            c = c.resize((ancho_max, max(1, round(c.height * ancho_max / c.width))), Image.LANCZOS)
+        cuadros.append(c)
+        duraciones.append(dur)
+    buf = io.BytesIO()
+    cuadros[0].save(buf, format="GIF", save_all=True, append_images=cuadros[1:], duration=duraciones,
+                    loop=img.info.get("loop", 0), optimize=True)
+    return buf.getvalue()
+
+
+def preparar_gif(archivo, base):
+    """GIF animado: se conserva la animación. Si es muy pesado se reduce; si aun así no cabe, se rechaza."""
+    datos = archivo.getvalue()
+    if len(datos) > TAM_GIF_SIN_TOCAR:
+        img = Image.open(io.BytesIO(datos))
+        for ancho, saltar in ((640, 1), (480, 1), (400, 2)):
+            datos = reducir_gif(img, ancho, saltar)
+            if len(datos) <= TAM_GIF_SIN_TOCAR:
+                break
+        if len(datos) > TAM_GIF_MAX:
+            raise ValueError("El GIF pesa demasiado incluso reducido. Prueba con uno más corto o más pequeño.")
+    return f"{CARPETA_IMAGENES}/{base}-{int(time.time())}.gif", datos
+
+
 def preparar_imagen(archivo):
-    """Reduce la imagen a 1200px máx., la pasa a JPG y le da un nombre único."""
+    """Foto: se reduce a 1200px máx. y se pasa a JPG. GIF animado: se conserva. Con nombre único."""
+    base = re.sub(r"[^a-z0-9]+", "-", os.path.splitext(archivo.name)[0].lower()).strip("-")[:40] or "imagen"
+    original = Image.open(archivo)
+    if getattr(original, "n_frames", 1) > 1 and original.format == "GIF":
+        return preparar_gif(archivo, base)
+    archivo.seek(0)
     img = ImageOps.exif_transpose(Image.open(archivo))
     img.thumbnail((1200, 1200))
     if img.mode in ("RGBA", "LA", "P"):
@@ -155,12 +197,15 @@ def preparar_imagen(archivo):
         img = img.convert("RGB")
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=85, optimize=True)
-    base = re.sub(r"[^a-z0-9]+", "-", os.path.splitext(archivo.name)[0].lower()).strip("-")[:40] or "imagen"
     return f"{CARPETA_IMAGENES}/{base}-{int(time.time())}.jpg", buf.getvalue()
 
 
 def guardar_imagen(archivo):
-    ruta, datos = preparar_imagen(archivo)
+    try:
+        ruta, datos = preparar_imagen(archivo)
+    except ValueError as err:
+        st.error(str(err))
+        return None
     if subir_archivo_github(ruta, datos, f"Subir imagen {ruta}"):
         return ruta
     return None
@@ -691,7 +736,7 @@ with tab_admin:
 
                 with st.form("form_anadir", clear_on_submit=True):
                     nombre = st.text_input("Nombre del ejercicio")
-                    imagen_subida = st.file_uploader("Imagen del ejercicio", type=["png", "jpg", "jpeg", "webp"])
+                    imagen_subida = st.file_uploader("Imagen o GIF del ejercicio", type=["png", "jpg", "jpeg", "webp", "gif"])
                     enviar = st.form_submit_button("Guardar ejercicio")
 
                 if enviar:
@@ -730,7 +775,7 @@ with tab_admin:
                     nuevo_nombre = st.text_input("Nuevo nombre", value=ej_actual["nombre"], key=f"n_{clave}").strip()
                     nuevo_musculo = st.text_input("Grupo muscular", value=musculo_ed, key=f"m_{clave}").strip()
                     nueva_img = st.file_uploader(
-                        "Cambiar imagen (opcional)", type=["png", "jpg", "jpeg", "webp"], key=f"i_{clave}"
+                        "Cambiar imagen o GIF (opcional)", type=["png", "jpg", "jpeg", "webp", "gif"], key=f"i_{clave}"
                     )
 
                     if st.button("Guardar cambios"):
