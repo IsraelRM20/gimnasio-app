@@ -215,7 +215,10 @@ REGLAS_TIPO = [
     ("remo", r"remo"),
     ("curl", r"curl|barra z"),
     ("extension", r"extension"),
-    ("elevacion", r"elevacion|pajaro|vuelos"),
+    ("posterior", r"posterior|pajaro|vuelos"),
+    ("elevacion", r"elevacion"),
+    ("trapecio", r"encogimiento"),
+    ("pull_face", r"pull face|face pull"),
     ("sentadilla", r"sentadilla|hack|goblet|sissy"),
     ("prensa", r"prensa"),
     ("zancada", r"zancada|bulgara|desplante"),
@@ -226,7 +229,9 @@ REGLAS_TIPO = [
     ("subida", r"subida|step"),
     ("femoral", r"femoral|isquio"),
     ("gemelo", r"gemelo|talon|soleo"),
-    ("abdominal", r"crunch|abdominal|plancha|encogimiento|rueda"),
+    ("abdominal", r"crunch|abdominal|plancha|rueda"),
+    ("lateral", r"lateral"),
+    ("frontal", r"frontal"),
 ]
 
 REGLAS_EQUIPO = [
