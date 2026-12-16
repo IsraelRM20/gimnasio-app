@@ -61,6 +61,10 @@
             "como": "Sentado en banco inclinado, con las mancuernas colgando. Sube las dos a la vez doblando los codos, sin adelantarlos, y baja despacio."
         },
         {
+            "nombre": "Jalón abierto neutro",
+            "imagen": "imagenes/42171301-cable-wide-neutral-grip-pulldow-1797433544.gif"
+        },
+        {
             "nombre": "Martillo",
             "imagen": "imagenes/02981301-dumbbell-cross-body-hammer-curl-1797377813.gif",
             "sirve": "Trabaja el braquial y el antebrazo, y da grosor al brazo.",
