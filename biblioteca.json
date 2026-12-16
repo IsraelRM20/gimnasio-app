@@ -85,6 +85,10 @@
             "como": "Sentado, agarra la barra ancha con las palmas hacia delante. Tira hacia la parte alta del pecho llevando los codos abajo y atrás, y vuelve despacio."
         },
         {
+            "nombre": "Jalón abierto neutro",
+            "imagen": "imagenes/42171301-cable-wide-neutral-grip-pulldow-1797433566.gif"
+        },
+        {
             "nombre": "Jalón cerrado",
             "imagen": "imagenes/curl-con-pesa-rusa-779d718a-1797425525.gif",
             "sirve": "Trabaja la parte baja del dorsal y el bíceps.",
