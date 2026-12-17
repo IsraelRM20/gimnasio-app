@@ -82,7 +82,9 @@
         },
         {
             "nombre": "Jalón abierto neutro",
-            "imagen": "imagenes/42171301-cable-wide-neutral-grip-pulldow-1797433566.gif"
+            "imagen": "imagenes/42171301-cable-wide-neutral-grip-pulldow-1797433566.gif",
+            "sirve": "Trabaja el dorsal y da anchura a la espalda, con un agarre que cuida los hombros.",
+            "como": "Sentado, agarra el asa abierta con las palmas enfrentadas. Tira hacia la parte alta del pecho llevando los codos abajo y atrás, y vuelve despacio."
         },
         {
             "nombre": "Jalón cerrado",
@@ -147,20 +149,20 @@
         {
             "nombre": "Remo mancuernas",
             "imagen": "imagenes/33201301-dumbbell-hammer-grip-incline-be-1797433147.gif",
-            "sirve": "Trabaja el dorsal y la espalda media, un lado cada vez.",
-            "como": "Apoya una mano y una rodilla en el banco, con la espalda recta. Tira de la mancuerna hacia la cadera con el codo pegado y baja despacio."
+            "sirve": "Trabaja la espalda media y el dorsal, sin cargar la zona lumbar.",
+            "como": "Tumbado boca abajo en un banco inclinado, con una mancuerna en cada mano y las palmas enfrentadas. Tira hacia las caderas juntando los omóplatos y baja despacio."
         },
         {
             "nombre": "Serrato con barra",
             "imagen": "imagenes/02381301-cable-straight-arm-pulldown-bac-1797433168.gif",
-            "sirve": "Trabaja el serrato anterior, el músculo junto a las costillas que estabiliza el omóplato.",
-            "como": "Con los brazos estirados al frente, empuja la barra hacia delante separando los omóplatos, sin doblar los codos, y vuelve despacio."
+            "sirve": "Trabaja el dorsal y el serrato con los brazos casi estirados.",
+            "como": "De pie frente a la polea alta, algo inclinado hacia delante, con la barra y los brazos casi estirados. Baja la barra hacia los muslos y vuelve despacio."
         },
         {
             "nombre": "Serrato con cuerda",
             "imagen": "imagenes/12291301-cable-standing-lat-pushdown-rop-1797433186.gif",
-            "sirve": "Trabaja el serrato anterior, el músculo junto a las costillas que estabiliza el omóplato.",
-            "como": "Agarra la cuerda con los brazos estirados al frente. Empuja hacia delante separando los omóplatos, sin doblar los codos, y vuelve despacio."
+            "sirve": "Trabaja el dorsal y el serrato con los brazos casi estirados.",
+            "como": "De pie frente a la polea alta, algo inclinado hacia delante, con la cuerda y los brazos casi estirados. Baja las manos hacia los muslos abriendo la cuerda y vuelve despacio."
         },
         {
             "nombre": "Tracción en poleas altas de rodillas",
@@ -214,7 +216,9 @@
         },
         {
             "nombre": "Laterales mancuernas sentado",
-            "imagen": "imagenes/gemini-generated-image-01d6bd49573eb99b-1797443399.jpg"
+            "imagen": "imagenes/gemini-generated-image-01d6bd49573eb99b-1797443399.jpg",
+            "sirve": "Trabaja la parte lateral del hombro, la que da anchura, sin ayuda del cuerpo.",
+            "como": "Sentado con la espalda recta y una mancuerna en cada mano. Sube los brazos hacia los lados hasta la altura de los hombros, con los codos algo flexionados, y baja despacio."
         },
         {
             "nombre": "Laterales polea",
