@@ -222,8 +222,17 @@ def borrar_imagen_si_sobra(bd, ruta):
         borrar_archivo_github(ruta, f"Borrar imagen {ruta}")
 
 
-def aviso(tipo, texto):
-    st.session_state["aviso"] = (tipo, texto)
+def aviso(tipo, texto, zona="general"):
+    """Guarda un mensaje para mostrarlo tras recargar. `zona` dice dónde: justo bajo el botón que se pulsó."""
+    st.session_state["aviso"] = (tipo, texto, zona)
+
+
+def mostrar_aviso(zona):
+    """Muestra el mensaje pendiente de esta zona (si lo hay) justo donde se llama, es decir, bajo el botón."""
+    pendiente = st.session_state.get("aviso")
+    if pendiente and pendiente[2] == zona:
+        st.session_state.pop("aviso")
+        getattr(st, pendiente[0])(pendiente[1])
 
 
 def mostrar_info(ej):
@@ -716,9 +725,7 @@ with tab_admin:
     st.subheader("Panel de Administración")
     pwd = st.text_input("Contraseña de administrador", type="password")
     if PASSWORD_ADMIN and pwd == PASSWORD_ADMIN:
-        if "aviso" in st.session_state:
-            tipo, texto = st.session_state.pop("aviso")
-            getattr(st, tipo)(texto)
+        mostrar_aviso("general")
 
         bd, bd_ok = cargar_bd(forzar=True)  # el administrador siempre trabaja con los datos más recientes
         if not GITHUB_TOKEN:
@@ -757,6 +764,7 @@ with tab_admin:
                     info_sirve = st.text_area("ℹ️ Para qué sirve (opcional)", height=80).strip()
                     info_como = st.text_area("ℹ️ Cómo se hace (opcional)", height=100).strip()
                     enviar = st.form_submit_button("Guardar ejercicio")
+                    mostrar_aviso("anadir")
 
                 if enviar:
                     nombre = nombre.strip()
@@ -778,7 +786,7 @@ with tab_admin:
                                 nuevo["como"] = info_como
                             bd.setdefault(musculo, []).append(nuevo)
                             if guardar_bd(bd, f"Añadir ejercicio: {nombre}"):
-                                aviso("success", f"✅ '{nombre}' guardado permanentemente en GitHub.")
+                                aviso("success", f"✅ '{nombre}' guardado permanentemente en GitHub.", "anadir")
                                 st.rerun()
                             else:
                                 st.error("No se pudo guardar en GitHub. Inténtalo de nuevo.")
@@ -808,7 +816,9 @@ with tab_admin:
                         "ℹ️ Cómo se hace", value=ej_actual.get("como", ""), height=100, key=f"c_{clave}"
                     ).strip()
 
-                    if st.button("Guardar cambios"):
+                    guardar_cambios = st.button("Guardar cambios")
+                    mostrar_aviso("editar")
+                    if guardar_cambios:
                         mismo_grupo = nuevo_musculo == musculo_ed
                         if not nuevo_nombre or not nuevo_musculo:
                             st.error("El nombre y el grupo muscular no pueden estar vacíos.")
@@ -838,7 +848,7 @@ with tab_admin:
                                 if guardar_bd(bd, f"Editar ejercicio: {nuevo_nombre}"):
                                     if ruta_img != ruta_antigua:
                                         borrar_imagen_si_sobra(bd, ruta_antigua)
-                                    aviso("success", "✅ Cambios guardados permanentemente en GitHub.")
+                                    aviso("success", "✅ Cambios guardados permanentemente en GitHub.", "editar")
                                     st.rerun()
                                 else:
                                     st.error("No se pudo guardar en GitHub. Inténtalo de nuevo.")
@@ -854,13 +864,15 @@ with tab_admin:
                         "Ejercicio a eliminar", range(len(nombres_del)), format_func=lambda i: nombres_del[i]
                     )
                     seguro = st.checkbox("Sí, quiero eliminarlo definitivamente")
-                    if st.button("Eliminar definitivamente", disabled=not seguro):
+                    eliminar = st.button("Eliminar definitivamente", disabled=not seguro)
+                    mostrar_aviso("borrar")
+                    if eliminar:
                         ej_borrado = bd[musculo_del].pop(idx_del)
                         if not bd[musculo_del]:
                             del bd[musculo_del]
                         if guardar_bd(bd, f"Borrar ejercicio: {ej_borrado['nombre']}"):
                             borrar_imagen_si_sobra(bd, ej_borrado.get("imagen", ""))
-                            aviso("success", f"✅ '{ej_borrado['nombre']}' eliminado de GitHub.")
+                            aviso("success", f"✅ '{ej_borrado['nombre']}' eliminado de GitHub.", "borrar")
                             st.rerun()
                         else:
                             st.error("No se pudo guardar en GitHub. Inténtalo de nuevo.")
