@@ -239,6 +239,10 @@
             "como": "Sentado de cara a la máquina, con el pecho apoyado. Abre los brazos hacia atrás hasta alinearlos con los hombros y vuelve despacio."
         },
         {
+            "nombre": "Posterior polea baja",
+            "imagen": "imagenes/cablecrossoverreversfly-1798113343.gif"
+        },
+        {
             "nombre": "Press con mancuernas",
             "imagen": "imagenes/gemini-generated-image-3bc9d2aba2758cbe-1797443092.jpg",
             "sirve": "Trabaja el hombro en conjunto y el tríceps.",
