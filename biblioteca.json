@@ -469,6 +469,10 @@
             "como": "Apoya la espalda en la máquina, con los pies a la anchura de los hombros. Baja doblando las rodillas y sube empujando con los talones."
         },
         {
+            "nombre": "Sentadilla invertida máquina V-Squat",
+            "imagen": "imagenes/rev-v-sqt-1798114880.gif"
+        },
+        {
             "nombre": "Sentadilla máquina V-Squat",
             "imagen": "imagenes/v-sqt-1798114810.gif",
             "sirve": "Trabaja cuádriceps y glúteos con la espalda apoyada.",
