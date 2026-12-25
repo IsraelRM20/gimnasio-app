@@ -240,7 +240,9 @@
         },
         {
             "nombre": "Posterior polea baja",
-            "imagen": "imagenes/cablecrossoverreversfly-1798113343.gif"
+            "imagen": "imagenes/cablecrossoverreversfly-1798113343.gif",
+            "sirve": "Trabaja la parte trasera del hombro con tensión constante.",
+            "como": "De pie entre las dos poleas, con las asas cruzadas. Abre los brazos hacia atrás, con los codos algo flexionados, hasta alinearlos con los hombros y vuelve despacio."
         },
         {
             "nombre": "Press con mancuernas",
@@ -428,15 +430,21 @@
         },
         {
             "nombre": "Gemelos con peso",
-            "imagen": "imagenes/04171301-dumbbell-standing-calf-raise-ca-1798116626.gif"
+            "imagen": "imagenes/04171301-dumbbell-standing-calf-raise-ca-1798116626.gif",
+            "sirve": "Trabaja los gemelos, la pantorrilla, con mancuernas.",
+            "como": "De pie, con una mancuerna en cada mano y la punta de los pies sobre un escalón. Sube los talones todo lo que puedas, aprieta arriba un instante y baja despacio hasta estirar."
         },
         {
             "nombre": "Gemelos máquina",
-            "imagen": "imagenes/26661301-lever-seated-calf-raise-plate-l-1798116517.gif"
+            "imagen": "imagenes/26661301-lever-seated-calf-raise-plate-l-1798116517.gif",
+            "sirve": "Trabaja el sóleo, la parte profunda de la pantorrilla, con las rodillas dobladas.",
+            "como": "Sentado en la máquina, con las rodillas dobladas y la punta de los pies en la plataforma. Sube los talones todo lo que puedas, aprieta arriba un instante y baja despacio."
         },
         {
             "nombre": "Gemelos máquina V-Squat",
-            "imagen": "imagenes/06051301-lever-standing-calf-raise-calf--1798116569.gif"
+            "imagen": "imagenes/06051301-lever-standing-calf-raise-calf--1798116569.gif",
+            "sirve": "Trabaja los gemelos, la pantorrilla, con las piernas estiradas.",
+            "como": "De pie en la máquina, con los hombros bajo las almohadillas y la punta de los pies en la plataforma. Sube los talones todo lo que puedas, aprieta arriba y baja despacio."
         },
         {
             "nombre": "Gemelos multipower",
@@ -446,7 +454,9 @@
         },
         {
             "nombre": "Gemelos prensa",
-            "imagen": "imagenes/13911301-sled-calf-press-on-leg-press-ca-1798116542.gif"
+            "imagen": "imagenes/13911301-sled-calf-press-on-leg-press-ca-1798116542.gif",
+            "sirve": "Trabaja los gemelos, la pantorrilla, usando la prensa.",
+            "como": "Sentado en la prensa, con solo la punta de los pies en la plataforma y las piernas casi estiradas. Empuja con la punta de los pies, aprieta arriba y vuelve despacio."
         },
         {
             "nombre": "Hip thrust",
@@ -456,7 +466,9 @@
         },
         {
             "nombre": "Patada de glúteo máquina",
-            "imagen": "imagenes/962aa9acc9783e56f2467611d66c4f8b-1798115828.gif"
+            "imagen": "imagenes/962aa9acc9783e56f2467611d66c4f8b-1798115828.gif",
+            "sirve": "Trabaja el glúteo de una pierna cada vez, de forma guiada.",
+            "como": "Apoyado en la máquina, con el pecho en el soporte. Empuja el pedal hacia atrás con una pierna, apretando el glúteo y sin arquear la espalda, y vuelve despacio."
         },
         {
             "nombre": "Patada de glúteo polea",
@@ -490,7 +502,9 @@
         },
         {
             "nombre": "Sentadilla invertida máquina V-Squat",
-            "imagen": "imagenes/rev-v-sqt-1798114880.gif"
+            "imagen": "imagenes/rev-v-sqt-1798114880.gif",
+            "sirve": "Trabaja glúteos y cuádriceps, con el cuerpo apoyado en la máquina.",
+            "como": "Colócate en la máquina mirando hacia las almohadillas, con los pies en la plataforma. Baja doblando las rodillas y sube empujando con los talones."
         },
         {
             "nombre": "Sentadilla máquina V-Squat",
