@@ -1,12 +1,6 @@
 {
     "Bíceps": [
         {
-            "nombre": "Barra Z",
-            "imagen": "imagenes/04471301-ez-barbell-curl-upper-arms-720-1797377586.gif",
-            "sirve": "Trabaja el bíceps con una barra que cuida las muñecas.",
-            "como": "De pie, agarra la barra Z con las palmas hacia arriba. Sube la barra doblando los codos, sin moverlos del costado, y baja despacio."
-        },
-        {
             "nombre": "Concentrado en banco scott",
             "imagen": "imagenes/16271301-ez-barbell-close-grip-preacher--1797377606.gif",
             "sirve": "Aísla el bíceps y evita que ayudes con el cuerpo.",
