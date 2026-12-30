@@ -4,7 +4,7 @@
             "nombre": "Concentrado en banco scott",
             "imagen": "imagenes/04021305-dumbbell-seated-preacher-curl-u-1798634966.gif",
             "sirve": "Aísla el bíceps y evita que ayudes con el cuerpo.",
-            "como": "Sentado, apoya la parte de atrás de los brazos en el banco Scott. Sube la barra sin despegar los brazos y baja despacio sin estirar del todo."
+            "como": "Sentado, apoya la parte de atrás de los brazos en el banco Scott con una mancuerna en cada mano. Sube las mancuernas sin despegar los brazos y baja despacio sin estirar del todo."
         },
         {
             "nombre": "Curl barra polea",
@@ -148,7 +148,9 @@
         },
         {
             "nombre": "Remo TRX",
-            "imagen": "imagenes/28341301-suspender-weighted-inverted-row-1798635847.gif"
+            "imagen": "imagenes/28341301-suspender-weighted-inverted-row-1798635847.gif",
+            "sirve": "Trabaja la espalda (dorsales y parte media), los bíceps y el core.",
+            "como": "Tumbado boca arriba bajo las asas del TRX, con los talones apoyados. Agarra las asas con los brazos estirados y tira del pecho hacia ellas, manteniendo el cuerpo recto. Baja despacio."
         },
         {
             "nombre": "Serrato con barra",
@@ -477,8 +479,8 @@
         {
             "nombre": "Peso muerto máquina",
             "imagen": "imagenes/04021305-dumbbell-seated-preacher-curl-u-1798635370.gif",
-            "sirve": "Trabaja glúteos, femorales y espalda baja.",
-            "como": "De pie, con la barra pegada a las piernas. Baja llevando la cadera hacia atrás, con la espalda recta y las rodillas algo flexionadas, y sube empujando la cadera hacia delante."
+            "sirve": "Trabaja glúteos, femorales, cuádriceps y espalda baja, con la máquina guiando el movimiento.",
+            "como": "De pie dentro de la máquina, agarra las asas a los lados. Baja flexionando cadera y rodillas con la espalda recta, y sube empujando el suelo con los pies hasta quedar de pie."
         },
         {
             "nombre": "Prensa",
@@ -573,8 +575,10 @@
             "como": "Con el peso detrás de la cabeza y los codos apuntando hacia arriba. Estira los brazos hacia el techo sin abrir los codos y baja despacio."
         },
         {
-            "nombre": "Extensión tras nunca polea a un brazo",
-            "imagen": "imagenes/01491301-cable-alternate-triceps-extensi-1798635416.gif"
+            "nombre": "Extensión tras nuca polea a un brazo",
+            "imagen": "imagenes/01491301-cable-alternate-triceps-extensi-1798635416.gif",
+            "sirve": "Aísla el tríceps, sobre todo la cabeza larga, que trabaja mejor con el brazo por encima de la cabeza.",
+            "como": "De pie, de espaldas a la polea, con el codo apuntando al techo y pegado a la cabeza. Estira el brazo hacia arriba sin mover el codo y vuelve despacio."
         },
         {
             "nombre": "Fondo en banco",
