@@ -490,7 +490,9 @@
         },
         {
             "nombre": "Sentadilla búlgara",
-            "imagen": "imagenes/f1b616965d2583544602ffc922e99e5a-1798720881.gif"
+            "imagen": "imagenes/f1b616965d2583544602ffc922e99e5a-1798720881.gif",
+            "sirve": "Trabaja cuádriceps y glúteos de una pierna cada vez, y mejora el equilibrio.",
+            "como": "De pie, de espaldas a un banco, con el empeine de un pie apoyado en él y una mancuerna en cada mano. Baja flexionando la rodilla de delante con el torso recto y sube empujando con esa pierna. Haz todas las repeticiones y cambia de pierna."
         },
         {
             "nombre": "Sentadilla goblet",
