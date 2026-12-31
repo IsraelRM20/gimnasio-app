@@ -431,6 +431,58 @@ def sustituir_ejercicio(musculo, i):
         actual[i] = elegir_variado(libres or nuevos, 1, ya=resto)[0]
 
 
+def _pos(lista, nombre):
+    return next((k for k, e in enumerate(lista) if e["nombre"] == nombre), None)
+
+
+def quitar_ejercicio(musculo, nombre):
+    """Quita un ejercicio de la rutina. Si el músculo se queda vacío, desaparece de la rutina."""
+    r = st.session_state["rutina"]
+    k = _pos(r.get(musculo, []), nombre)
+    if k is not None:
+        r[musculo].pop(k)
+        if not r[musculo]:
+            del r[musculo]
+
+
+def mover_ejercicio(musculo, nombre, delta):
+    """Sube (-1) o baja (+1) un ejercicio dentro de su músculo."""
+    lista = st.session_state["rutina"].get(musculo, [])
+    k = _pos(lista, nombre)
+    if k is not None and 0 <= k + delta < len(lista):
+        lista[k], lista[k + delta] = lista[k + delta], lista[k]
+
+
+ELEGIR_CONCRETO = "Elegir uno concreto…"
+
+
+def cambiar_ejercicio(musculo, nombre, clave):
+    """Cambia un ejercicio por el que hayas elegido en el desplegable."""
+    s = st.session_state
+    elegido = s.get(clave)
+    lista = s["rutina"].get(musculo, [])
+    k = _pos(lista, nombre)
+    nuevo = next((e for e in s["rutina_pool"].get(musculo, []) if e["nombre"] == elegido), None)
+    if k is not None and nuevo is not None and _pos(lista, elegido) is None:
+        lista[k] = nuevo
+
+
+def anadir_ejercicio():
+    """Añade a la rutina el ejercicio elegido en «Añadir un ejercicio» (de cualquier músculo)."""
+    s = st.session_state
+    musculo, nombre = s.get("add_musculo"), s.get("add_ejercicio")
+    bd_actual, _ = cargar_bd()
+    nuevo = next((e for e in bd_actual.get(musculo, []) if e["nombre"] == nombre), None)
+    if nuevo is None:
+        return
+    s.setdefault("rutina", {})
+    s.setdefault("rutina_pool", {})
+    s.setdefault("rutina_descartados", {})
+    if _pos(s["rutina"].get(musculo, []), nombre) is None:
+        s["rutina"].setdefault(musculo, []).append(nuevo)
+        s["rutina_pool"].setdefault(musculo, list(bd_actual[musculo]))
+
+
 def fecha_hoy(formato="%Y-%m-%d"):
     try:
         from datetime import datetime
@@ -671,16 +723,35 @@ with tab_rutina:
                 seleccion[musculo] = st.slider(
                     f"Ejercicios de {musculo}", 0, len(ejercicios), min(2, len(ejercicios))
                 )
-        if st.button("Generar rutina"):
+        col_gen, col_vacia, _ = st.columns([1, 1, 2])
+        if col_gen.button("Generar rutina"):
             st.session_state["rutina"] = {
                 m: elegir_variado(bd[m], c) for m, c in seleccion.items() if c > 0
             }
             st.session_state["rutina_pool"] = {m: list(bd[m]) for m in st.session_state["rutina"]}
             st.session_state["rutina_descartados"] = {}
+        if col_vacia.button("Rutina vacía", help="Empieza sin ejercicios y añade los que quieras a mano."):
+            st.session_state["rutina"] = {}
+            st.session_state["rutina_pool"] = {}
+            st.session_state["rutina_descartados"] = {}
 
         rutina = st.session_state.get("rutina")
+        if rutina is not None:
+            with st.expander("➕ Añadir un ejercicio", expanded=True):
+                musculo_add = st.selectbox("Músculo", list(bd.keys()), key="add_musculo")
+                en_rut = {e["nombre"] for e in rutina.get(musculo_add, [])}
+                disponibles = [e["nombre"] for e in bd[musculo_add] if e["nombre"] not in en_rut]
+                if disponibles:
+                    st.selectbox("Ejercicio (escribe para buscar)", disponibles, key="add_ejercicio")
+                    st.button("Añadir a la rutina", key="add_btn", on_click=anadir_ejercicio)
+                else:
+                    st.caption("Ya has añadido todos los ejercicios de este músculo.")
+
         if rutina:
-            st.caption("¿Un ejercicio no te convence? Pulsa «Sustituir por otro» y se cambia por otro del mismo músculo.")
+            st.caption(
+                "Con los botones de cada ejercicio puedes subirlo, bajarlo o quitarlo. "
+                "«Sustituir por otro» elige uno al azar del mismo músculo, o puedes elegir uno concreto."
+            )
             firma = json.dumps({m: [e["nombre"] for e in ejs] for m, ejs in rutina.items()}, ensure_ascii=False)
             if st.button("📄 Crear PDF de la rutina"):
                 with st.spinner("Creando el PDF con las fotos…"):
@@ -701,7 +772,8 @@ with tab_rutina:
                 st.caption("Has cambiado la rutina: vuelve a pulsar «Crear PDF» para que incluya los cambios.")
             for musculo, ejercicios_rutina in rutina.items():
                 st.markdown(f"### {musculo}")
-                pool = st.session_state["rutina_pool"][musculo]
+                pool = st.session_state["rutina_pool"].setdefault(musculo, list(bd.get(musculo, [])))
+                en_rutina = {e["nombre"] for e in ejercicios_rutina}
                 for i, ej in enumerate(ejercicios_rutina):
                     if i > 0:
                         st.divider()
@@ -710,16 +782,32 @@ with tab_rutina:
                     if url:
                         st.image(url, width=ANCHO_FOTO)
                     mostrar_info(ej)
-                    en_rutina = {e["nombre"] for e in ejercicios_rutina}
-                    hay_otros = any(e["nombre"] not in en_rutina for e in pool)
-                    st.button(
+                    k = f"{musculo}_{ej['nombre']}"
+                    c_sube, c_baja, c_quita, c_sust = st.columns([1, 1, 1, 3])
+                    c_sube.button("⬆️", key=f"sube_{k}", on_click=mover_ejercicio, args=(musculo, ej["nombre"], -1),
+                                  disabled=i == 0, help="Subir")
+                    c_baja.button("⬇️", key=f"baja_{k}", on_click=mover_ejercicio, args=(musculo, ej["nombre"], 1),
+                                  disabled=i == len(ejercicios_rutina) - 1, help="Bajar")
+                    c_quita.button("🗑️", key=f"quita_{k}", on_click=quitar_ejercicio, args=(musculo, ej["nombre"]),
+                                   help="Quitar de la rutina")
+                    otros = [e["nombre"] for e in pool if e["nombre"] not in en_rutina]
+                    c_sust.button(
                         "🔄 Sustituir por otro",
-                        key=f"sust_{musculo}_{i}",
+                        key=f"sust_{k}",
                         on_click=sustituir_ejercicio,
                         args=(musculo, i),
-                        disabled=not hay_otros,
-                        help=None if hay_otros else "No quedan más ejercicios de este músculo para cambiar.",
+                        disabled=not otros,
+                        help=None if otros else "No quedan más ejercicios de este músculo para cambiar.",
                     )
+                    if otros:
+                        clave = f"cam_{k}"
+                        st.selectbox(
+                            "Cambiar por uno concreto", [ELEGIR_CONCRETO] + otros, key=clave,
+                            label_visibility="collapsed", on_change=cambiar_ejercicio,
+                            args=(musculo, ej["nombre"], clave),
+                        )
+        elif rutina is not None:
+            st.info("Tu rutina está vacía. Añade ejercicios con «➕ Añadir un ejercicio».")
 
 with tab_admin:
     st.subheader("Panel de Administración")
